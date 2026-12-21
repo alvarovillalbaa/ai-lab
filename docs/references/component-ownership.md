@@ -1,13 +1,14 @@
 # Component ownership
 
-Last updated: 2026-11-10
+Last updated: 2026-12-21
 
-Five component libraries are implemented; twelve are planned specifications.
-The existing Open Evals platform and umbrella Lab complete the nineteen-repository
+Five component libraries and one source CLI are implemented. Twelve more components have specifications.
+The existing Open Evals platform and umbrella Lab complete the twenty-repository
 ecosystem. Product ownership below is distinct from implementation status.
 
 | Owner | Canonical responsibility | Outside its responsibility |
 | --- | --- | --- |
+| [quantopsy](https://github.com/alvarovillalbaa/quantopsy) | GGUF inspection, selected tensor restoration, frozen triplet comparison | Training, hosted inference and release decisions |
 | [experiment-kit](https://github.com/alvarovillalbaa/experiment-kit) | Common research-record validation and the separate legacy LLM profile | Data preparation, compute policy, execution and scoring |
 | [verification-runtime](https://github.com/alvarovillalbaa/verification-runtime) | Objective verification execution, generic result identities and diagnostics; exact-match v1 implemented | Teacher rights, preference selection, reward mapping, evaluator catalogue/scoring/gates |
 | [research-artifacts](https://github.com/alvarovillalbaa/research-artifacts) | Planned generic artifact resolve/transfer/cache/integrity and byte provenance using existing backends | Dataset semantics, model compatibility, optimizer resume, promotion policy and a new object store |
