@@ -3,8 +3,8 @@
   "stage": "serve",
   "provider": "baseten",
   "model": {
-    "name": "lab-public-demo",
-    "parameters": 20000000,
+    "name": "lab-300m",
+    "parameters": 300459008,
     "architecture": "openai-compatible-chat-wrapper"
   },
   "resources": {

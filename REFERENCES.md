@@ -1,8 +1,9 @@
 # References
 
-Last updated: 2026-10-10
+Last updated: 2026-12-26
 
 - [Repository blueprint](README.md)
+- [Current five-size program and two research goals](docs/research/program.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Libraries and providers](docs/LIBRARIES_AND_PROVIDERS.md): recorded provider leads.
 - [Human gates](docs/HUMAN_GATES.md)

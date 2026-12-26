@@ -1,9 +1,11 @@
 # Training factory research
 
-Last updated: 2026-10-10
+Last updated: 2026-12-26
 
 Status: proposed research structure derived from the existing lab blueprint.
 No experiment or hypothesis has been accepted or executed by this migration.
+
+[Current model ladder and research tracks](../program.md)
 
 ## Ordered questions
 
@@ -14,7 +16,7 @@ No experiment or hypothesis has been accepted or executed by this migration.
 
 ## Hypotheses and reasoning
 
-- A tiny local run can establish reproducibility before a paid provider run.
+- A short 300M run can establish reproducibility before a paid provider run.
   The existing [architecture](../../ARCHITECTURE.md) makes that local lane mandatory.
 - Explicit lineage and licensing gates can prevent ambiguous training inputs.
   The [decision record](../../decisions/experiment-decisions.md) leaves these choices open.

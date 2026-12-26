@@ -1,16 +1,16 @@
 # Human Gates
 
-The specs make clear that Codex can build implementation scaffolding, but the
-research, infrastructure, legal, and product choices must be explicit human
-decisions.
+Codex runs the [two discovery loops](https://github.com/alvarovillalbaa/research-controller/blob/main/docs/specs/discovery-goals.md) within approved resources.
+The operator retains authority over cost, data rights, provider access, independent
+evaluation and release. A hypothesis can fail without ending the research goal.
 
 ## Gate 0: Claim
 
 Decide:
 
 - What public claim will be made.
-- Whether the first public artifact is a 48-hour vertical slice, a tiny
-  from-scratch model, a post-trained model, or a 1B+ release.
+- Whether the first public artifact is a 48-hour vertical slice, a 300M
+  from-scratch checkpoint, a post-trained model, or a 1B+ release.
 - Which claims are explicitly out of scope.
 
 Required artifact:

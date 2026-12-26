@@ -8,11 +8,14 @@ Status values in this file describe whether the requirement is covered by the
 current planning/scaffold artifact. They do not claim that paid GPU training,
 provider deployment, or model release has already happened.
 
+The [active research program](research/program.md) supersedes model sizes and phase
+targets in the preserved original inputs below. Coverage records describe provenance.
+
 ## User Mission
 
 | Requirement | Artifact | Status |
 | --- | --- | --- |
-| Learn how to train LLMs | `docs/STEP_BY_STEP.md`, local tiny trainer milestone | Documented |
+| Learn how to train LLMs | `docs/STEP_BY_STEP.md`, 300M reference milestone | Documented |
 | Prove competence publicly | `reports/templates/*`, `docs/STEP_BY_STEP.md` public proof standard | Skeleton |
 | Discover and prove improvements | ablation plan in `docs/STEP_BY_STEP.md` | Documented |
 | Lowest practical cost, even if slower | cost CLI, routing policy, budget gates | Skeleton |
@@ -20,7 +23,7 @@ provider deployment, or model release has already happened.
 | Advanced distillation | distillation phase and future data engine contract | Documented |
 | Autonomous GPU workload allocation | scheduler phase and routing policy | Documented |
 | Self-improvement LLMs | bounded self-improvement phase | Documented |
-| From-scratch development where useful | local tiny model path first | Documented |
+| From-scratch development where useful | 300M model path first | Documented |
 | Use open-source systems where sensible | OLMo-core, TorchTitan, TRL, vLLM, eval harnesses documented | Documented |
 | Full-scale production development, not MVP framing | complete factory roadmap and release standard | Skeleton |
 
@@ -52,7 +55,7 @@ This spec file is empty. Derived human gates live in
 | Compute strategy | `src/lab/costing.py`, configs | Skeleton |
 | Public proof standard | `reports/templates/*` | Skeleton |
 | Repository layout | repo scaffold | Skeleton |
-| Tiny trainer | planned in `docs/STEP_BY_STEP.md` | Documented |
+| First trainer, superseded size | planned in `docs/STEP_BY_STEP.md` | Documented |
 | Infrastructure baseline | `infra/*`, docs | Skeleton |
 | Data pipeline | `data/*`, docs | Skeleton |
 | Tokenizer | `data/tokenizer`, docs | Skeleton |

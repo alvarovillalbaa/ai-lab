@@ -6,8 +6,8 @@ from lab.costing import estimate_from_spec
 class CostingTests(unittest.TestCase):
     def test_estimate_from_spec_has_positive_flops(self):
         spec = {
-            "model": {"parameters": 124_000_000},
-            "training": {"tokens_target": 500_000_000},
+            "model": {"parameters": 300_459_008},
+            "training": {"tokens_target": 134_217_728},
             "resources": {
                 "gpus": 1,
                 "gpu_tflops": 82,

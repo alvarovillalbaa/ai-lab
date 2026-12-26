@@ -17,8 +17,8 @@ experiment spec
 
 Use for:
 
-- Tiny transformer.
-- 20M to 60M smoke training.
+- Full 300M dense reference model with short, resumable smoke runs.
+- [Five-size program and component ownership](research/program.md).
 - Unit tests.
 - Data pipeline tests.
 - Local generation.

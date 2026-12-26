@@ -23,6 +23,16 @@ adapters:
 - PorTAL is tracked as a user-named library/research item until its exact role is
   pinned down.
 
+## Active research program
+
+[Five from-scratch sizes and two discovery tracks](docs/research/program.md) · [Codex goal prompts](https://github.com/alvarovillalbaa/research-controller/blob/main/docs/specs/discovery-goals.md)
+
+The official sequence is **300M → 1B → 3B → 7B → 32B**. The first two
+are dense controls. The larger designs test depth routing, expert routing
+and their combination. All five start from random initialization. The first
+model has 300,459,008 trainable parameters. Architecture and post-training
+discovery are independent experiments with held-out replication requirements.
+
 ## Current Status
 
 This repo currently provides the planning and execution skeleton:
@@ -44,8 +54,8 @@ This repo currently provides the planning and execution skeleton:
 No GPU or external service is required for the current validation path.
 
 ```bash
-PYTHONPATH=src python3 -m lab.cli validate configs/experiments/lab_20m_tiny_pretrain.json
-PYTHONPATH=src python3 -m lab.cli estimate-cost configs/experiments/lab_124m_pretrain_smoke.json
+PYTHONPATH=src python3 -m lab.cli validate configs/experiments/lab_300m_pretrain_smoke.json
+PYTHONPATH=src python3 -m lab.cli estimate-cost configs/experiments/lab_300m_pretrain_pilot.json
 PYTHONPATH=src python3 -m unittest discover -s tests
 ```
 
@@ -60,10 +70,9 @@ sh scripts/validate-lab.sh
 1. Fill [docs/decisions/experiment-decisions.md](docs/decisions/experiment-decisions.md) with budget, data, model, provider, license,
    and success-gate choices.
 2. Run the local validation checks above.
-3. Implement the tiny 20M to 60M from-scratch transformer and train on a tiny
-   corpus.
-4. Add tokenizer/data-pipeline code and produce deterministic manifests.
-5. Run `lab-124m` smoke pretraining with checkpoint resume and generation.
+3. Implement the full 300M dense decoder and verify exact shapes and initialization.
+4. Add tokenizer and data preparation with deterministic manifests.
+5. Run `lab-300m` smoke pretraining, verify resume, then run the dense pilot.
 6. Add post-training with TRL locally, then Tinker when access is available.
 7. Add verifier-gated distillation data generation.
 8. Serve a model locally with vLLM, then expose a Baseten endpoint.

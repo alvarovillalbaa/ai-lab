@@ -1,6 +1,6 @@
 # Full Step-by-Step LLM Lab Plan
 
-This plan consolidates the pasted mission and every spec in
+The [current program](research/program.md) supersedes the earlier sizes in
 `docs/specs/`. It is intentionally staged: the lab proves competence through
 reproducibility, controlled experiments, and public artifacts before spending
 money on larger training runs.
@@ -59,10 +59,10 @@ Deliverables:
 - `reports/templates/*`.
 - `docs/SPEC_COVERAGE.md`.
 
-## 3. Phase 1: Tiny From-Scratch System
+## 3. Phase 1 · 300M from-scratch system
 
-Goal: train a 20M to 60M decoder-only transformer from scratch on a tiny corpus
-and serve generated text locally.
+Build the full lab-300m decoder, then run a short local corpus through it after
+the tokenizer and data prerequisites below are available.
 
 Steps:
 
@@ -149,7 +149,7 @@ Steps:
 
 1. Train an internal tokenizer even if comparing to an existing tokenizer.
 2. Start with byte-level BPE or Unigram.
-3. Use 32k vocab for small models and 50k to 64k for 1B+ models.
+3. Start with 65,536 entries for all five proposed shapes. Recount after any change.
 4. Include BOS, EOS, PAD, UNK, system, user, and assistant tokens when chat is in
    scope.
 5. Evaluate compression by domain: web, code, math, Spanish, tables, and long
@@ -169,53 +169,35 @@ Baseline:
 2. RMSNorm.
 3. SwiGLU.
 4. RoPE.
-5. Grouped-query attention for larger models.
+5. Grouped-query attention for the five reference shapes.
 6. No dropout or very low dropout.
 7. Context length 2048 or 4096.
 8. Long-context extension as a separate stage.
 
-Model ladder:
+[Official sizes and discovery goals](research/program.md) supersede earlier model
+sizes in the retained source notes. Validate 300,000,000 or more unique trainable
+parameters before every from-scratch start, including smoke training.
 
-- `lab-20m` or `lab-60m`: mechanics and local proof.
-- `lab-124m`: mandatory smoke and ablation target.
-- `lab-350m`: mini scaling target.
-- `lab-1.3b`: first serious public release.
-- `lab-3b`: strong competence proof.
-- `lab-7b`: stretch only after 3B.
+## 8. Phase 6 · Pretraining ladder
 
-## 8. Phase 6: Pretraining Ladder
+Each tier uses its own random initialization. See [training protocol](https://github.com/alvarovillalbaa/model-pretraining/blob/main/docs/specs/from-scratch.md).
 
-Smoke run:
+1. `lab-300m` dense. Verify 128 steps of 8,192 tokens, interrupt at 64 and
+   compare resumed and continuous trajectories. Run the separate 2,048-step
+   pilot. Check export and benchmark three data mixes with a fixed tokenizer.
+2. `lab-1b` dense. Confirm recipe transfer, compare attention schedules and
+   freeze a clean independent reference before adaptation.
+3. `lab-3b` Mixture of Depths. Test causal routing, cache parity and real work.
+4. `lab-7b` Mixture of Experts. Compare top-1 and top-2 with dense controls.
+5. `lab-32b` combined routing. Require smaller factorial tests, sharding and
+   restore plans, and evidence of feasible training and serving costs.
 
-1. Train 124M on 100M to 500M tokens.
-2. Prove loss decreases.
-3. Prove checkpoint resume.
-4. Run eval.
-5. Generate samples.
-6. Export checkpoint.
-
-Mini scaling:
-
-1. Train 124M on the three data mixes.
-2. Train 350M on the best two mixes.
-3. Choose the final mix by eval-per-dollar.
-
-1.3B:
-
-1. General pretraining.
-2. High-quality cooldown or midtraining.
-3. Optional long-context extension.
-4. Base eval.
-5. Freeze and release base checkpoint before post-training.
-
-3B:
-
-1. Run only after 1.3B is stable.
-2. Publish full throughput, cost, eval, failure, and reproducibility report.
+Advance only with measured costs, rights, resources and a reproducible predecessor.
+Model quality and novelty require independent checks.
 
 ## 9. Phase 7: Training Configuration
 
-Defaults:
+Candidate defaults for long runs. Smoke and pilot settings override them.
 
 - AdamW.
 - Betas 0.9 and 0.95.
@@ -316,8 +298,8 @@ Steps:
 4. Objective verifier scores attempts.
 5. High-quality traces become training data.
 6. Candidate model trains.
-7. Candidate is evaluated on frozen holdout sets.
-8. Candidate is promoted only if it improves without regressions.
+7. Select candidates on development data and freeze one finalist for independent confirmation.
+8. Propose promotion only after replication. Retire spent holdouts and preserve failed attempts.
 
 Promotion gates:
 
@@ -334,7 +316,7 @@ Promotion gates:
 Steps:
 
 1. Classify workload types: data cleaning, tokenization, teacher generation,
-   evals, 124M/350M ablations, 1B/3B training, RL rollouts, serving benchmarks.
+   evals, 300M ablations, 1B through 32B training, RL rollouts, serving benchmarks.
 2. Avoid heterogeneous GPUs inside one tightly coupled training job unless the
    framework supports it well.
 3. Optimize the whole research portfolio, not one run.
@@ -408,26 +390,17 @@ Minimum standards:
 
 ## 17. Timeline
 
-48-hour vertical slice:
+The first 48 hours are an engineering target for offline checks and reproducible
+plans. No paid run, report or discovery is promised on a calendar deadline.
 
-1. Hours 0 to 2: fill decisions, provider access, budget, success gates.
-2. Hours 2 to 8: repo skeleton, configs, validation, reports, adapters.
-3. Hours 8 to 16: tiny from-scratch smoke run.
-4. Hours 16 to 28: Tinker or TRL post-training track.
-5. Hours 28 to 36: distillation engine.
-6. Hours 36 to 44: Baseten/local serving.
-7. Hours 44 to 48: public proof package.
-
-Six-month path:
-
-1. Weeks 1 to 2: foundation and tiny model.
-2. Weeks 3 to 4: data pipeline, tokenizer, 124M smoke.
-3. Weeks 5 to 6: mini ablations and scheduler prototype.
-4. Weeks 7 to 10: 1.3B base.
-5. Weeks 11 to 14: post-training.
-6. Weeks 15 to 18: distillation and self-improvement.
-7. Weeks 19 to 24: 3B flagship.
-8. Stretch: 7B only after 3B reports are public.
+1. Prepare rights and resource decisions, exact shapes, manifests, initial controls
+   and an independent testing boundary. Run the offline validation script.
+2. Build the 300M reference path including checkpoint and loader parity.
+3. Collect the first controlled data mix and runtime evidence, then a 1B reference.
+4. Run both [discovery tracks](research/program.md) independently as prerequisites
+   become available. Keep a negative-result ledger across Codex sessions.
+5. Advance 3B, 7B and 32B through separate resource gates. Confirm discoveries on
+   fresh families and require explicit review before any release.
 
 ## 18. Public Proof Standard
 

@@ -19,7 +19,7 @@ Status: in progress.
 - [ ] Add real dependency groups after choosing package manager constraints.
 - [ ] Add CI workflow for validation.
 
-## Tiny From-Scratch Trainer
+## From-Scratch Trainer · 300M
 
 Status: planned.
 
@@ -76,14 +76,24 @@ Status: planned.
 Status: planned.
 
 - [ ] OLMo-core or TorchTitan runner.
-- [ ] `lab-124m` smoke config.
+- [x] `lab-300m` smoke and pilot configuration examples.
 - [ ] Checkpoint resume test.
 - [ ] Generation smoke test.
 - [ ] Eval wrapper.
-- [ ] 124M data ablations.
-- [ ] 350M data ablations.
-- [ ] 1.3B run plan.
-- [ ] 3B run plan.
+- [ ] 300M data mix and schedule comparisons.
+- [ ] 1B dense transfer check and attention ablation.
+- [ ] 3B causal depth routing against a matched control.
+- [ ] 7B expert routing and communication benchmarks.
+- [ ] 32B combined routing once smaller factorial tests and resource gates pass.
+
+## Discovery
+
+[Research program](research/program.md) · [Codex objectives](https://github.com/alvarovillalbaa/research-controller/blob/main/docs/specs/discovery-goals.md)
+
+- [ ] A · freeze workload, reproduce baselines and compare learned selective refinement.
+- [ ] B · build controlled parent histories, compare update rules and estimate label efficiency.
+- [ ] For each, rule out known equivalents, preserve rejected hypotheses and replicate independently.
+- [ ] Test cross-effects only after the two single-change studies.
 
 ## Post-Training
 

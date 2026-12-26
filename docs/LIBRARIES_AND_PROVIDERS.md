@@ -18,7 +18,7 @@ Use a multi-provider LLM factory:
 
 | Provider | Use | Priority |
 | --- | --- | --- |
-| local | tiny trainer, smoke runs, evals, local serving benchmark | mandatory |
+| local | 300M reference trainer, smoke runs, evals, local serving benchmark | mandatory |
 | local_slurm | multi-GPU or multi-node pretraining | high when hardware exists |
 | local_k8s | serving, batch eval, dashboards | high when hardware exists |
 | Baseten | public endpoint, deploy-from-checkpoint, optional training | high |

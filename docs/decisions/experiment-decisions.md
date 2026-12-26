@@ -6,7 +6,7 @@ decisions remain explicit.
 
 ## Public Claim
 
-Default claim:
+Future claim template, usable only after verified execution and release review.
 
 > We built an end-to-end LLM training lab: local from-scratch pretraining smoke
 > run, post-training path, verifier-gated distillation engine, evals, serving,
@@ -34,47 +34,50 @@ TODO
 
 Stop rules:
 
-- Stop if a job exceeds the hard cap without producing a valid checkpoint.
+- Do not launch paid work with a missing cap. Stop before exceeding the cap, regardless of checkpoint status.
 - Stop if checkpoint resume fails.
 - Stop if eval contamination is found.
 - Stop if license or data-rights status is unclear.
 
 ## From-Scratch Model
 
+[Approved sizes and proposed designs](../research/program.md). The hard floor is
+300,000,000 unique trainable parameters per new base, including smoke runs.
+
 Name:
 
 ```text
-lab-20m, lab-60m, lab-124m, lab-350m, lab-1.3b, or TODO
+lab-300m, lab-1b, lab-3b, lab-7b, lab-32b
 ```
 
 Architecture:
 
 ```text
-decoder-only, Llama-like, RMSNorm, RoPE, SwiGLU, causal attention
+Dense 300M and 1B, proposed MoD 3B, MoE 7B, MoE + MoD 32B. See the research program.
 ```
 
 Framework:
 
 ```text
-tiny local trainer first; OLMo-core or TorchTitan for scaled training
+300M local reference first, then evaluate OLMo-core or TorchTitan for scaling
 ```
 
 Tokenizer:
 
 ```text
-TODO own tokenizer or existing tokenizer
+65,536 entries for the proposed shapes. Exact tokenizer and rights pending.
 ```
 
 Training tokens target:
 
 ```text
-TODO
+300M smoke 1,048,576 and separate pilot 134,217,728. Full budgets pending.
 ```
 
 Sequence length:
 
 ```text
-TODO
+512 smoke, 2048 pilot, 4096 proposed at 1B+
 ```
 
 ## Providers
