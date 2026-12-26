@@ -1,15 +1,11 @@
 # Sources
 
-Last updated: 2026-11-10
+Last updated: 2026-11-18
 
-- [Original frozen source inventory](docs/sources/repository-split-map.json): first-stage Lab path/hash lineage.
-- [Current recovery map](docs/sources/repository-split-v3-map.json): third-stage verification, architecture and artifact ownership over the unchanged V1/V2 lineage.
-- [Preserved source documents](docs/sources/README.md): historical plans and evidence, not current runtime claims.
-- [Expansion aliases](docs/sources/expanded-repository-aliases.json): renamed repository identities, scope branches and split routing.
-- [Boundary reassessment](docs/audits/2026/11-10/repository-boundaries.md): reasoning for finer independent products.
-- [Canonical ownership](docs/references/component-ownership.md): active component responsibilities.
-- [Composition manifest](src/lab/composition.json): exact declared source revisions, combinations and review state.
-- [Expanded installed proof](docs/results/2026/11-10/product-installed-package.json): current outcomes and proof limits, separate from first-stage receipts.
-
-Historical provider facts and prices have not been refreshed by the repository
-split. Fixture prices and compute assumptions are labelled authored inputs.
+The lab blueprint and provider register are authored project intent. No raw
+originals or provider documents are ingested by this layout migration. The
+external references captured in [the original steps](docs/specs/steps.md) and
+[follow-up input](docs/specs/steps-follow-ups.md) remain leads until their
+contents, versions and license terms are inspected. The
+[provider register](docs/LIBRARIES_AND_PROVIDERS.md) summarizes project choices;
+it does not supply external citations.

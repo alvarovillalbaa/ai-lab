@@ -7,6 +7,17 @@ reproducible experiments. Lab owns integrated configurations, research questions
 compatible combinations and cross-component reports. Reusable product behavior
 lives in its component repository.
 
+This repo is a reproducible LLM training lab blueprint. The goal is not to claim
+frontier-scale training on day one. The goal is to build and publish a complete
+training factory:
+
+```text
+data -> tokenizer -> pretraining -> post-training -> distillation -> evals -> serving -> cost ledger -> public report
+```
+
+The [source inventory](docs/sources/README.md) distinguishes the original plan
+from the [component revisions](src/lab/composition.json) in each profile.
+
 ## Ecosystem
 
 The expanded catalogue contains **17 component repositories**, plus the existing
@@ -114,7 +125,8 @@ one mutable environment across every product.
 
 Existing [nanochat](https://github.com/alvarovillalbaa/nanochat) and [autoresearch](https://github.com/alvarovillalbaa/autoresearch) retain their fork
 identities and can be selected as optional implementations.
-[my-evals](https://github.com/alvarovillalbaa/my-evals) owns portable personal task suites. The separate
+[Open Evals](https://github.com/alvarovillalbaa/open-evals/pull/2) is taking
+over portable personal task suites from the [archived source](https://github.com/alvarovillalbaa/my-evals). The separate
 evaluation-lab research project retains its own contracts and licensing.
 
 The damaged laptop is outside this source baseline.

@@ -1,6 +1,28 @@
 # Migration sources
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
+
+The [source register](../../SOURCES.md) links to the corrected source material.
+The [November 18 correction](https://github.com/alvarovillalbaa/ai-lab/commit/46e3d81e69e41ef7fe3c0b04cf185b8409468124)
+restored the original decision filename in the [verbatim input](../specs/steps-follow-ups.md).
+The [earlier copy](pre-split/docs/specs/steps-follow-ups.md) belongs to the
+frozen split inventory and keeps its original digest. Use the
+[living decision record](../decisions/experiment-decisions.md) for new work.
+
+## Split and recovery
+
+- [Original frozen source inventory](repository-split-map.json): first-stage Lab path/hash lineage.
+- [Current recovery map](repository-split-v3-map.json): third-stage verification, architecture and artifact ownership over the unchanged V1/V2 lineage.
+- [Expansion aliases](expanded-repository-aliases.json): renamed repository identities, scope branches and split routing.
+- [Boundary reassessment](../audits/2026/11-10/repository-boundaries.md): reasoning for finer independent products.
+- [Canonical ownership](../references/component-ownership.md): active component responsibilities.
+- [Composition manifest](../../src/lab/composition.json): exact declared source revisions, combinations and review state.
+- [Expanded installed proof](../results/2026/11-10/product-installed-package.json): current outcomes and proof limits, separate from first-stage receipts.
+
+Historical provider facts and prices have not been refreshed by the repository
+split. Fixture prices and compute assumptions are labelled authored inputs.
+
+## Verification
 
 [repository-split-map.json](repository-split-map.json) inventories every file at
 Lab revision ba67e510bab2703b1042993744ce099490221c1f, with original SHA-256 and
