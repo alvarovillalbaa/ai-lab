@@ -1,12 +1,11 @@
 # References
 
-Last updated: 2026-10-10
+Last updated: 2026-11-10
 
-- [Repository blueprint](README.md)
+- [Canonical component ownership](docs/references/component-ownership.md)
+- [Interfaces and API migrations](docs/references/interfaces.md)
 - [Architecture](docs/ARCHITECTURE.md)
-- [Libraries and providers](docs/LIBRARIES_AND_PROVIDERS.md): recorded provider leads.
+- [Open Evals integration](docs/references/open-evals-integration.md)
+- [Recovered laptop procedure](docs/runbooks/recovered-laptop.md)
 - [Human gates](docs/HUMAN_GATES.md)
-- [Experiment decisions](docs/decisions/experiment-decisions.md)
-- [Training factory research](docs/research/training-factory/README.md)
-
-Report templates remain beside their output owner under `reports/templates/`.
+- [Expanded package verification](docs/results/2026/11-10/expanded-installed-package.md)
