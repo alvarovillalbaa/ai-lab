@@ -1,6 +1,6 @@
 # Integration backlog
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
 Lab owns ecosystem integration, experiments and shared reports. Product engines
 and their bounded implementation backlogs belong to the
@@ -8,10 +8,12 @@ and their bounded implementation backlogs belong to the
 
 ## Current boundary expansion
 
-The expanded target is seventeen component repositories plus Open Evals and Lab.
-Its five implemented libraries are experiment-kit, compute-economics,
-compute-planner, model-distillation and verification-runtime; twelve component homes remain planned.
+The [manifest](../src/lab/composition.json) covers eighteen components and Open
+Evals. AI Lab coordinates them. Five components ship installable libraries,
+one ships a source CLI and twelve remain planned at the selected revisions.
 
+- [Quantopsy](references/quantopsy.md) compares frozen GGUF runs. Keep its CLI
+  separate from install profiles and retain failed verdicts in study reports.
 - Economics owns workload estimates; planning owns routing/job order; runners own execution.
 - Objective verification is owned by verification-runtime; distillation keeps eligibility and pair policy.
 - Reusable model definitions belong to model-architectures; optimization stays with trainers.
