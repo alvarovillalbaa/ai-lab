@@ -1,6 +1,6 @@
-# Lab
+# AI Lab
 
-Last updated: 2026-11-10
+Last updated: 2026-12-21
 
 An AI research laboratory that assembles independently usable tools into
 reproducible experiments. Lab owns integrated configurations, research questions,
@@ -20,14 +20,15 @@ from the [component revisions](src/lab/composition.json) in each profile.
 
 ## Ecosystem
 
-The expanded catalogue contains **17 component repositories**, plus the existing
-open-evals platform and umbrella Lab: **19 repositories**. Five component
-libraries are implemented; twelve homes currently contain specifications. The
+The expanded catalogue contains **18 component repositories**, plus the existing
+open-evals platform and umbrella Lab: **20 repositories**. Five installable component
+libraries and the standalone Quantopsy CLI are implemented. Twelve homes contain specifications. The
 Open Evals SDK is a separate client package inside the existing open-evals repo,
 a client distribution in that repository.
 
 | Component repository | Responsibility | Current scope |
 | --- | --- | --- |
+| [quantopsy](https://github.com/alvarovillalbaa/quantopsy) | GGUF diagnostics, targeted restoration and [frozen behavior comparison](docs/references/quantopsy.md) | Source CLI, pinned independently of the Python extras |
 | [experiment-kit](https://github.com/alvarovillalbaa/experiment-kit) | Common experiment records and a separate LLM validation profile | Implemented library and CLI |
 | [verification-runtime](https://github.com/alvarovillalbaa/verification-runtime) | Objective verification with candidate/reference identities | Implemented exact-match library and CLI; other adapters planned |
 | [research-artifacts](https://github.com/alvarovillalbaa/research-artifacts) | Artifact resolution, transfer, cache and byte integrity using existing backends | Planned specification |

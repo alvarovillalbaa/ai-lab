@@ -118,6 +118,14 @@
       "revision": "d383d12f735063b3bab2f1e2814beb3a2c8da2a8",
       "status": "planned",
       "interface_version": null
+    },
+    "quantopsy": {
+      "repository": "alvarovillalbaa/quantopsy",
+      "revision": "13e467658ac98dc4c6e69404e0c8f1461a37cf68",
+      "status": "implemented",
+      "interface_version": "0.1.0",
+      "entrypoint": "python3 -m quantopsy",
+      "distribution": "source"
     }
   },
   "profiles": {

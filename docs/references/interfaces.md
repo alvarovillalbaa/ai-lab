@@ -1,6 +1,6 @@
 # Component interfaces and handoffs
 
-Last updated: 2026-11-10
+Last updated: 2026-12-21
 
 This reference separates implemented package interfaces from planned behavioral
 seams. It does not declare an implemented wire format for the twelve planned homes.
@@ -11,6 +11,7 @@ Exact code revisions and supported combinations are pinned in
 
 | Producer | Input | Output / consumer |
 | --- | --- | --- |
+| [Quantopsy](quantopsy.md) | Matched reference, quantized and candidate identities, frozen tasks, configuration and observed runs | JSON comparison report for a Lab study with loss, recovery and regression criteria |
 | experiment-kit | Common research record or explicit legacy LLM spec | Validation issues; no execution or artifact download |
 | compute-economics | Model/token workload plus explicit GPU/rate/utilization/overhead assumptions | Compute, elapsed/aggregate GPU-hours and estimated cost |
 | compute-planner | Job values and job type | Job ordering and candidate provider recommendations |
