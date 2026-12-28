@@ -1,7 +1,9 @@
 # References
 
-Last updated: 2026-11-10
+Last updated: 2026-12-26
 
+- [Repository blueprint](README.md)
+- [Current five-size program and two research goals](docs/research/program.md)
 - [Canonical component ownership](docs/references/component-ownership.md)
 - [Interfaces and API migrations](docs/references/interfaces.md)
 - [Architecture](docs/ARCHITECTURE.md)

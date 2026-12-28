@@ -3,9 +3,9 @@
   "stage": "distill",
   "provider": "local",
   "model": {
-    "name": "student-smoke",
-    "parameters": 20000000,
-    "architecture": "decoder-only-rmsnorm-rope-swiglu"
+    "name": "lab-300m",
+    "parameters": 300459008,
+    "architecture": "dense-gqa-rmsnorm-rope-swiglu"
   },
   "resources": {
     "nodes": 1,

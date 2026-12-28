@@ -50,6 +50,10 @@ weight compatibility; trainers own optimization, data iteration and resume.
 Research-artifacts will materialize/cache/verify bytes through existing storage
 backends. Domain schemas, model compatibility and promotion keep their own owners.
 
+The [five-size program](research/program.md) starts with a 300M dense reference,
+short resumable smoke runs, unit and data tests, and local generation. A local
+vLLM benchmark follows when a compatible model exists.
+
 - Model-data owns datasets/splits/manifests and may encode/pack using an explicit
   tokenizer artifact. Model-tokenizers owns tokenizer fitting, inspection,
   comparison and vocabulary/normalization policy.

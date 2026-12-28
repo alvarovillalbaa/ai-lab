@@ -30,6 +30,10 @@ prove changed economics/planner APIs or Lab 0.4.
 
 ## Next integration work
 
+The [research roadmap](RESEARCH_BACKLOG.md) retains the detailed program tasks.
+See [component ownership](references/component-ownership.md) for the repositories
+that implement them.
+
 - [ ] Review and integrate the existing-repository scope changes and SDK packaging; retain the manifest's candidate state until those owner reviews complete.
 - [ ] Update compatibility pins deliberately when a component's public interface changes.
 - [ ] Materialize approved dataset/tokenizer/model artifacts before any real training or serving run.

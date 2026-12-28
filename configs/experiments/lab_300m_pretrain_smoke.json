@@ -1,0 +1,56 @@
+{
+  "experiment_id": "lab-300m-pretrain-smoke-v001",
+  "stage": "pretrain",
+  "provider": "local",
+  "model": {
+    "name": "lab-300m",
+    "parameters": 300459008,
+    "architecture": "dense-gqa-rmsnorm-rope-swiglu",
+    "initialization": "random",
+    "vocab_size": 65536,
+    "tied_embeddings": true,
+    "layers": 20,
+    "width": 1024,
+    "query_heads": 8,
+    "kv_heads": 2,
+    "head_dim": 128,
+    "ffn_width": 2944
+  },
+  "resources": {
+    "nodes": 1,
+    "gpus": 1,
+    "gpu_type": "illustrative-single-gpu",
+    "gpu_tflops": 40,
+    "gpu_hourly_usd": 0,
+    "utilization": 0.2
+  },
+  "training": {
+    "tokens_target": 1048576,
+    "sequence_length": 512,
+    "global_batch_tokens": 8192
+  },
+  "data": {
+    "train_manifest": "data/manifests/baseline_mix_train_v001.jsonl",
+    "val_manifest": "data/manifests/baseline_mix_val_v001.jsonl",
+    "tokenizer": "data/tokenizer/tokenizer_v001"
+  },
+  "checkpointing": {
+    "interval_steps": 64,
+    "output_uri": "checkpoints/lab-300m-pretrain-smoke-v001"
+  },
+  "logging": {
+    "metrics_uri": "outputs/metrics/lab-300m-pretrain-smoke-v001",
+    "public_report": "reports/run_cards/lab-300m-pretrain-smoke-v001.yaml"
+  },
+  "budget": {
+    "hard_cap_usd": 0,
+    "overhead_multiplier": 1.0
+  },
+  "gates": [
+    "loss_decreases",
+    "no_nans",
+    "checkpoint_resumes",
+    "generation_works",
+    "cost_ledger_filled"
+  ]
+}

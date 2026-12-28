@@ -7,6 +7,10 @@ reproducible experiments. Lab owns integrated configurations, research questions
 compatible combinations and cross-component reports. Reusable product behavior
 lives in its component repository.
 
+<!-- project-family:start -->
+> **Project family:** [AI Research Lab](https://github.com/alvarovillalbaa#ai-research-lab) · **Area:** Lab overview and integration
+<!-- project-family:end -->
+
 This repo is a reproducible LLM training lab blueprint. The goal is not to claim
 frontier-scale training on day one. The goal is to build and publish a complete
 training factory:
@@ -17,6 +21,16 @@ data -> tokenizer -> pretraining -> post-training -> distillation -> evals -> se
 
 The [source inventory](docs/sources/README.md) distinguishes the original plan
 from the [component revisions](src/lab/composition.json) in each profile.
+
+## Active research program
+
+[Five from-scratch sizes and two discovery tracks](docs/research/program.md) · [Codex goal prompts](https://github.com/alvarovillalbaa/research-controller/blob/main/docs/specs/discovery-goals.md)
+
+The official sequence is **300M → 1B → 3B → 7B → 32B**. The first two
+are dense controls. The larger designs test depth routing, expert routing
+and their combination. All five start from random initialization. The first
+model has 300,459,008 trainable parameters. Architecture and post-training
+discovery are independent experiments with held-out replication requirements.
 
 ## Ecosystem
 
@@ -74,13 +88,16 @@ Selectors compose. For the CPU fixture workflow, use compute plus distillation:
 
 ```sh
 python3 -m pip install '.[compute,distillation]'
-llm-lab validate configs/experiments/lab_20m_tiny_pretrain.json
+llm-lab validate configs/experiments/lab_300m_pretrain_smoke.json
 llm-lab validate configs/experiments/cpu_smoke.json --profile record
-llm-lab estimate-cost configs/experiments/lab_124m_pretrain_smoke.json
+llm-lab estimate-cost configs/experiments/lab_300m_pretrain_pilot.json
 llm-lab route pretrain_smoke
 llm-lab verify configs/experiments/verification.json
 llm-lab smoke --code-ref "lab@$(git rev-parse HEAD)"
 ```
+
+The earlier 20M and 124M configuration files are historical validation
+fixtures. The from-scratch program starts at 300M.
 
 The program executes on CPU using authored teacher-response fixtures. It
 calculates a **hypothetical token-based GPU training estimate** from authored
@@ -138,3 +155,6 @@ of budget, data/teacher rights, provider access and scientific release claims.
 MIT covers authored Lab code/documentation; third-party inputs retain their
 terms. Large datasets and model artifacts stay outside Git with exact references
 and content hashes.
+
+The [research sequence](docs/STEP_BY_STEP.md) covers the 300M reference,
+resumable pretraining, post-training, verification, serving and release gates.
