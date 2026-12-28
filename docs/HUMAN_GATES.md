@@ -1,5 +1,10 @@
 # Human Gates
 
+Last updated: 2026-12-26
+
+Component ownership has moved to the [ecosystem map](references/component-ownership.md).
+These gates still apply to actual experiments and public research claims.
+
 Codex runs the [two discovery loops](https://github.com/alvarovillalbaa/research-controller/blob/main/docs/specs/discovery-goals.md) within approved resources.
 The operator retains authority over cost, data rights, provider access, independent
 evaluation and release. A hypothesis can fail without ending the research goal.
@@ -30,7 +35,7 @@ Decide:
 Required artifact:
 
 - `docs/decisions/experiment-decisions.md` budget section filled.
-- `reports/templates/cost_ledger.csv` copied to a real run ledger.
+- [compute-planner cost ledger](https://github.com/alvarovillalbaa/compute-planner/blob/63a0c9794d0ed67fcdd8ff1a61b881f8ae1af142/templates/cost_ledger.csv) copied to a real run ledger.
 
 ## Gate 2: Data And Licensing
 

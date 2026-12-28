@@ -4,6 +4,10 @@ This file records the provider and library choices from `docs/specs/` in one
 place. Live pricing, product access, and exact version compatibility must be
 verified before paid runs.
 
+The [original register](sources/pre-split/docs/LIBRARIES_AND_PROVIDERS.md)
+and [source inventory](sources/README.md) record the prior plan. Review the
+[human gates](HUMAN_GATES.md) before a provider run.
+
 ## Provider Strategy
 
 Use a multi-provider LLM factory:
@@ -224,4 +228,3 @@ Slurm clusters:
 - Confirm Tinker access and supported export path.
 - Verify current provider pricing and availability before paid runs.
 - Verify model/data licenses before training or release.
-

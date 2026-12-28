@@ -1,6 +1,6 @@
 import unittest
 
-from lab.costing import estimate_from_spec
+from compute_economics import estimate_from_spec
 
 
 class CostingTests(unittest.TestCase):
@@ -20,10 +20,9 @@ class CostingTests(unittest.TestCase):
         estimate = estimate_from_spec(spec)
 
         self.assertGreater(estimate.training_flops, 0)
-        self.assertGreater(estimate.raw_gpu_hours, 0)
+        self.assertGreater(estimate.aggregate_gpu_hours, 0)
         self.assertGreater(estimate.realistic_cost_usd, estimate.raw_cost_usd)
 
 
 if __name__ == "__main__":
     unittest.main()
-
