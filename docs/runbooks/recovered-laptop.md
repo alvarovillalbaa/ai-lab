@@ -83,3 +83,5 @@ Future reusable work starts in its canonical component home. Lab changes when
 integrated configurations, compatible combinations or shared study reports change.
 
 Historical maps use the original paths at their pinned commits. In current checkouts, find the records under docs/provenance/ and the registry in SOURCES.md. The checkers also accept components still at the original layout. Never edit a map to redirect a lookup.
+
+For the reorganized components, look for report templates directly in reports/. The cost ledger lives beside the compute examples and the run card beside the LLM examples. The [path resolver](../../scripts/provenance_paths.py) translates the archived destinations for working copies only.

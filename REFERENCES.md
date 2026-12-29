@@ -14,3 +14,4 @@ Last updated: 2026-12-26
 
 - [Training factory research questions](docs/research/training-factory/README.md)
 - [Recovery and frozen inputs](SOURCES.md#migration-records)
+- [Evaluation report template](reports/eval_report.md)

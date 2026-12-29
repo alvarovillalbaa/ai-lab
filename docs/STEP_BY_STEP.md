@@ -56,7 +56,7 @@ Deliverables:
 
 - `configs/experiments/*.json`.
 - `configs/providers/*.json`.
-- `reports/templates/*`.
+- [evaluation report template](../reports/eval_report.md).
 - `docs/SPEC_COVERAGE.md`.
 
 ## 3. Phase 1 · 300M from-scratch system
