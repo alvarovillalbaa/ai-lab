@@ -56,8 +56,11 @@ def check(workspace, map_path):
             {"verification-runtime", "model-architectures", "research-artifacts"},
             "Missing or unexpected new product home")
     for name, revision in revisions.items():
-        require(manifest["components"][name]["revision"] == revision,
-                f"Composition pin drift: {name}")
+        # Relocated components retain their immutable V3 receipt separately.
+        # The integration tests check the active repository, path and revision.
+        selected = manifest["components"][name]
+        require(selected.get("v3_revision", selected["revision"]) == revision,
+                f"Historical composition pin drift: {name}")
     checked = 0
     expected_sections = set()
     for name, home in mapping["new_homes"].items():

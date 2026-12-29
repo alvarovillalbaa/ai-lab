@@ -1,10 +1,15 @@
 # Ecosystem architecture
 
-Last updated: 2026-12-21
+Last updated: 2026-12-29
 
-Lab assembles eighteen component products and the existing Open Evals platform.
+[2027 architecture review](roadmap/2027/architecture.md) · [Package moves](roadmap/2027/migration.md) · [Delivery plan](roadmap/2027/README.md)
+
+Lab assembles eighteen components and the existing Open Evals platform.
+Six components move into five existing homes as independent package areas.
+The diagram below describes dependencies between capabilities. Review commits
+are pinned for integration. Promote only after the owner PRs and install checks.
 Five component libraries are implemented: experiment-kit, compute-economics,
-compute-planner, model-distillation and verification-runtime. The [Quantopsy CLI](references/quantopsy.md) is a separate, source-only integration for offline quantization studies. The other twelve component homes are
+compute-planner, model-distillation and verification-runtime. The [Quantopsy CLI](references/quantopsy.md) is a separate, source-only integration for offline quantization studies. The other twelve components are
 planned. The SDK is packaged inside open-evals and is not another repository.
 
 ## Executable composition

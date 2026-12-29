@@ -1,9 +1,9 @@
 # Component interfaces and handoffs
 
-Last updated: 2026-12-21
+Last updated: 2026-12-29
 
 This reference separates implemented package interfaces from planned behavioral
-seams. It does not declare an implemented wire format for the twelve planned homes.
+seams. It does not declare an implemented wire format for the twelve planned components.
 Exact code revisions and supported combinations are pinned in
 [the composition manifest](../../src/lab/composition.json).
 

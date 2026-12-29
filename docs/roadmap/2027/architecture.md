@@ -1,0 +1,48 @@
+# Why the repositories are small
+
+[Delivery plan](README.md) · [Exact import routes](migration.md) · [Interface owners](../../references/component-ownership.md)
+
+**29 December 2026, before the moves.** Twelve of the eighteen component repositories have no product source or tests in the inspected trees. Their README files and specifications describe future behavior. The five small Python libraries contain 590 physical source lines combined. Quantopsy contributes another 1,904. Lab adds 140 lines of integration code. Open Evals is a separate, much larger application. A short validator can be complete for its contract. An empty trainer cannot execute a training run.
+
+The [original split](../../results/2026/11-10/repository-split.md) assigned stable homes to future capabilities early. The [CPU workflow](../../../src/lab/workflow.py) validates a record, uses authored responses to form a preference, estimates hypothetical GPU cost and ranks one example job. It never trains, resumes, serves or measures a model. The gap is most visible between the plans and the first verified exchange of real artifacts.
+
+## Evidence at source revisions
+
+Each name links to the exact default-branch snapshot. Files counts all tracked paths. Source and tests count physical lines including comments and blanks, before moves. Count Python, JS/TS and JSX/TSX, MJS, CJS, Rust and Go files in product roots `src`, `quantopsy`, `app`, `apps`, `components`, `hooks`, `lib`, `packages`, `python` and `agent`. Count test directories, test fixtures and conventional test filenames separately. Exclude declarations, named generated directories, examples, reports, tools, scripts, docs, infrastructure, public assets and agent support files. This is a comparable scope estimate, not a quality score or a count of all executable files. Open Evals includes its wider application, not just its SDK.
+
+| Baseline repository | Files | Source | Test | Proposed home | Decision and implementation gap |
+| --- | ---: | ---: | ---: | --- | --- |
+| [ai-lab](https://github.com/alvarovillalbaa/ai-lab/tree/75dac8097a912c2ed9aa9ab19cdd1cd04741271d) | 98 | 140 | 225 | `ai-lab` | Keep. The integrated fixture and catalog select versions. No trainer or serving runtime belongs here. |
+| [compute-economics](https://github.com/alvarovillalbaa/compute-economics/tree/7e2ddd1f2fe3f8373e904207432e0af5c8f8dcf5) | 18 | 131 | 107 | `compute-runners` | Move. The estimator models dense training only. Keep explicit rates, assumptions and wall vs aggregate hours. |
+| [compute-planner](https://github.com/alvarovillalbaa/compute-planner/tree/bc091cdb7777d4b85c81657f189067ef59d36515) | 20 | 84 | 57 | `compute-runners` | Move. Pure ranking and historical routes share workload inputs with cost and execution. Preserve the independent CLI. |
+| [compute-runners](https://github.com/alvarovillalbaa/compute-runners/tree/3be9aef16595dc283ca698889803752c68b80019) | 15 | 0 | 0 | `compute-runners` | Keep as compute home. Submission, cancellation, budget and observed receipts still need implementation. |
+| [experiment-kit](https://github.com/alvarovillalbaa/experiment-kit/tree/c3b4119d1671e08df7cbcca150879eefb3171b3c) | 24 | 203 | 50 | `experiment-kit` | Keep. Validating records already works. Resolve referenced bytes only through an optional package. |
+| [inference-benchmarks](https://github.com/alvarovillalbaa/inference-benchmarks/tree/41fa1638a5cae18e0169858c43fe678205a134dd) | 11 | 0 | 0 | `model-serving` | Move. Client and server need the same protocol fixtures. Retain external targets and an independent install. |
+| [ml-foundations](https://github.com/alvarovillalbaa/ml-foundations/tree/53d1eaeb37edc7494da244d0dfd893accbdaee3b) | 7 | 0 | 0 | `ml-foundations` | Keep as a small educational track. Its numerical references must be independent of production trainer code. Review after MR01. |
+| [model-architectures](https://github.com/alvarovillalbaa/model-architectures/tree/cf29391619576e67ba612c64bc9c93d54021fa1a) | 13 | 0 | 0 | `model-pretraining` | Move. Shape, cache and export compatibility change alongside the first trainer. Keep forward passes separable. |
+| [model-data](https://github.com/alvarovillalbaa/model-data/tree/157228bdc6b76a9c62e2096ef44bfba05c8bd689) | 19 | 0 | 0 | `model-data` | Keep. Train/dev separation, rights, sharding, loss masks and deterministic packing need one owner. |
+| [model-distillation](https://github.com/alvarovillalbaa/model-distillation/tree/64fbe29c8b9c7f09eaf7f0a0f86057d6b3944be6) | 17 | 100 | 46 | `model-distillation` | Keep. Teacher eligibility and verified pair construction have non-training consumers. No optimizer dependency. |
+| [model-posttraining](https://github.com/alvarovillalbaa/model-posttraining/tree/c28497b3446e6f0d98186a0837c91d31402abda0) | 12 | 0 | 0 | `model-posttraining` | Keep. SFT and preference adapters can start from an external checkpoint before scratch training works. |
+| [model-pretraining](https://github.com/alvarovillalbaa/model-pretraining/tree/2e9a8f538c35dec8ace74c86b9868066a99dad59) | 17 | 0 | 0 | `model-pretraining` | Keep. First full-size reference, optimizer state and portable export share one release cycle with model definitions. |
+| [model-serving](https://github.com/alvarovillalbaa/model-serving/tree/3ecea471fff4840f0df04564893e0c43bf7cb8b9) | 15 | 0 | 0 | `model-serving` | Keep. The server and workload client share protocol fixtures. Separate client measurement from server telemetry. |
+| [model-tokenizers](https://github.com/alvarovillalbaa/model-tokenizers/tree/7c2de71f03405f63c76e39509038edfebe5b3e28) | 11 | 0 | 0 | `model-data` | Move. Vocabulary, text normalization and packing need joint regression tests. Retain an external tokenizer importer. |
+| [open-evals](https://github.com/alvarovillalbaa/open-evals/tree/6ad0f01fc66cfe3977eba4fba2bbad59d6046c10) | 1880 | 29,007 | 14,601 | `open-evals` | Keep. Independent evaluation platform and SDK. Preserve separation between evaluator, research policy and model optimizer. |
+| [quantopsy](https://github.com/alvarovillalbaa/quantopsy/tree/123c5afba059366ed67b11adbb1904f672b00432) | 99 | 1,904 | 9,186 | `quantopsy` | Keep. Real standalone GGUF handling and restoration with a distinct CLI and safety boundaries. |
+| [research-artifacts](https://github.com/alvarovillalbaa/research-artifacts/tree/d6c847372b2a4048f4e4c919a1740518263319e7) | 9 | 0 | 0 | `experiment-kit` | Move. Describing an input and verifying its bytes belong together. Keep the validator free of automatic I/O. |
+| [research-controller](https://github.com/alvarovillalbaa/research-controller/tree/d0b038acf6be6eff26b5d0aa273b7e4ac8bf1735) | 8 | 0 | 0 | `research-controller` | Keep. A reusable, bounded state machine for multiple trainers. Reconsider standalone ownership if no second consumer emerges. |
+| [rl-environments](https://github.com/alvarovillalbaa/rl-environments/tree/82e904665f04f378cae9c0dc51b9419e12c33e3c) | 7 | 0 | 0 | `rl-environments` | Keep. Task dynamics and termination need an independent reference, reusable across algorithms and outside language tasks. |
+| [verification-runtime](https://github.com/alvarovillalbaa/verification-runtime/tree/bd8688c31a368e57506be0c064e4a84f3480a703) | 14 | 72 | 29 | `verification-runtime` | Keep. Exact-match execution binds subject and content identities for independent callers. It cannot grant rights or award a release. |
+
+## What changes and what stays separate
+
+The six imports remove a maintenance boundary where producer and consumer need the same contract tests. Each imported tree retains its license, fixtures, package instructions and evidence. The proposed 14 homes include Lab and Open Evals. Review changes in the owning directory first, then integrate by immutable revision. The same code can support a local deployment and an independent study without coupling their data, evaluation or release authority.
+
+- **Compute.** Pass estimated cost into a job. Pass the selected plan through a separate resource and authorization decision. Reconcile observed usage even on failure. Ranking an offer never submits it.
+- **Serving.** A benchmark can measure an authorized endpoint implemented elsewhere. It cannot change the measured target. Client time, server time and quality remain separate observations.
+- **Data and models.** Tokenizer fitting stays optional. Training consumes a pinned artifact. Model definitions can load weights without an optimizer. A new exporter must pass the independent loader before its format becomes the default.
+- **Evidence.** A record validator works offline without opening URIs. The optional resolver verifies immutable bytes. Objective verification, data eligibility and evaluation remain separate decisions.
+- **Deferred consolidation.** At the June review, require a second actual client or a distinct release or trust boundary for unimplemented standalone components. If absent, propose moving educational material to the research program, environments to the consuming training toolkit or the controller to a separately installable research package. First identify every caller and test that no mandatory runtime dependency appears. Do not archive on a line-count threshold.
+
+## Review criteria for future splits
+
+Create an independent repository for a distinct access boundary, materially different release lifecycle, or a separately maintained product with demonstrated external consumers. For a new adapter, method, size, dataset view or provider, start with a module, feature flag or versioned configuration. Require a minimal caller, explicit inputs/outputs, failure test, maintenance owner and measurable benefit before making it another repository.
