@@ -10,6 +10,8 @@ import runpy
 import subprocess
 import sys
 
+from provenance_paths import current_file
+
 
 def require(condition, message):
     if not condition:
@@ -22,19 +24,17 @@ def check(workspace, map_path):
     require(mapping["schema_version"] == 3, "Expected V3 product map")
     previous = mapping["previous_manifest"]
     digest = lambda value: hashlib.sha256(value).hexdigest()
-    require(digest((lab / previous["path"]).read_bytes()) == previous["sha256"],
+    require(digest(current_file(lab, previous["path"]).read_bytes()) == previous["sha256"],
             "Historical V2 map changed")
     prior = runpy.run_path(str(lab / "scripts/check-expanded-provenance.py"))["check"](
-        workspace, lab / previous["path"])
+        workspace, current_file(lab, previous["path"]))
     environment = dict(os.environ, GIT_NO_LAZY_FETCH="1")
 
     def local(repository, path):
         require(repository in {p.name for p in workspace.iterdir() if p.is_dir()},
                 f"Unknown local repository: {repository}")
         root = (workspace / repository).resolve()
-        target = (root / path).resolve()
-        require(target.is_relative_to(root), f"Unsafe destination: {path}")
-        return target
+        return current_file(root, path)
 
     @lru_cache(maxsize=None)
     def blob(repository, revision, path):
@@ -99,7 +99,7 @@ def check(workspace, map_path):
                 require(local(target["repository"], target["path"]).is_file(), "Missing current owner")
                 checked += 1
         intermediate += len(paths)
-    v2 = json.loads((lab / previous["path"]).read_bytes())
+    v2 = json.loads(current_file(lab, previous["path"]).read_bytes())
     originals = {f["source_path"]: f for f in v2["files"]}
     require(len(mapping["original_route_overrides"]) == 2
             and {r["source_path"] for r in mapping["original_route_overrides"]}
@@ -143,7 +143,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--map", type=Path, default=Path(__file__).resolve().parents[1]
-                        / "docs/sources/repository-split-v3-map.json")
+                        / "docs/provenance/repository-split-v3-map.json")
     args = parser.parse_args()
     try:
         print(json.dumps(check(args.workspace.resolve(), args.map.resolve()), indent=2))

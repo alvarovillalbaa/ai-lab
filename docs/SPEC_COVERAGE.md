@@ -8,7 +8,7 @@ Status values in this file describe whether the requirement is covered by the
 current planning/scaffold artifact. They do not claim that paid GPU training,
 provider deployment, or model release has already happened.
 
-The [active research program](research/program.md) supersedes model sizes and phase
+The [active research program](research/training-factory/program.md) supersedes model sizes and phase
 targets in the preserved original inputs below. Coverage records describe provenance.
 
 ## User Mission

@@ -1,6 +1,6 @@
 # AI Lab research program
 
-[Lab home](../../README.md) · [Master steps](../STEP_BY_STEP.md) · [Decisions](../decisions/experiment-decisions.md) · [Backlog](../IMPLEMENTATION_BACKLOG.md) · [Two Codex /goal prompts](https://github.com/alvarovillalbaa/research-controller/blob/main/docs/specs/discovery-goals.md)
+[Lab home](../../../README.md) · [Master steps](../../STEP_BY_STEP.md) · [Decisions](../../decisions/experiment-decisions.md) · [Backlog](../../IMPLEMENTATION_BACKLOG.md) · [Two Codex /goal prompts](https://github.com/alvarovillalbaa/research-controller/blob/main/docs/specs/discovery-goals.md)
 
 **26 December 2026 · Planning and offline checks.** Five from-scratch sizes, two independent discovery goals, one evidence standard. No training result, breakthrough, provider run or model release has been established. Component repositories own their implementations. This repository owns the integrated roadmap and example recipes.
 
@@ -46,6 +46,6 @@ The five-size training track can advance independently of a successful discovery
 
 ## How to start
 
-Run `sh scripts/validate-lab.sh` at repository root for offline configuration, dense cost arithmetic and unit checks. The [smoke config](../../configs/experiments/lab_300m_pretrain_smoke.json) covers 128 updates. The [pilot](../../configs/experiments/lab_300m_pretrain_pilot.json) covers 2,048. Manifest paths and GPU rates are illustrative inputs. The example cost estimate is a projection even though the hard spend cap is zero. Neither configuration launches a job. Resolve [human gates](../HUMAN_GATES.md) before paid execution.
+Run `sh scripts/validate-lab.sh` at repository root for offline configuration, dense cost arithmetic and unit checks. The [smoke config](../../../configs/experiments/lab_300m_pretrain_smoke.json) covers 128 updates. The [pilot](../../../configs/experiments/lab_300m_pretrain_pilot.json) covers 2,048. Manifest paths and GPU rates are illustrative inputs. The example cost estimate is a projection even though the hard spend cap is zero. Neither configuration launches a job. Resolve [human gates](../../HUMAN_GATES.md) before paid execution.
 
 Use the requested **Astra Ultra** profile in two Codex threads with [goal A and goal B](https://github.com/alvarovillalbaa/research-controller/blob/main/docs/specs/discovery-goals.md). Record the actual selected profile and pinned revisions. Codex owns hypothesis search, implementation, falsification and redesign within authorized resources. Persist the [attempt record](https://github.com/alvarovillalbaa/research-controller/blob/main/reports/templates/discovery-attempt.md) so subsequent sessions can continue. A blocked goal stays unresolved. Release decisions remain separate.

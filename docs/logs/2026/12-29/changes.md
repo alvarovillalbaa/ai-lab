@@ -1,0 +1,1 @@
+Consolidated [Lab provenance](../../../../SOURCES.md) and moved the program into its [research unit](../../../research/training-factory/README.md). Recovery retains historical Git paths and verifies the current files.

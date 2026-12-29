@@ -47,7 +47,7 @@ repository changes remain for review; no main branch was merged.
 
 [Machine-readable checks](repository-split.json) ·
 [CPU execution output](cpu-smoke.json) ·
-[Migration map](../../../sources/repository-split-map.json)
+[Migration map](../../../provenance/repository-split-map.json)
 
 ## Remaining proof limits
 

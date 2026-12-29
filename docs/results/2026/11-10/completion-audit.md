@@ -54,6 +54,6 @@ versions/platforms, deployment, and scientific model performance are not claimed
 
 Links: [migration result](repository-split.md),
 [installed receipt](installed-package.json),
-[source map](../../../sources/repository-split-map.json),
+[source map](../../../provenance/repository-split-map.json),
 [Lab PR](https://github.com/alvarovillalbaa/lab/pull/2),
 [SDK PR](https://github.com/alvarovillalbaa/open-evals/pull/1).

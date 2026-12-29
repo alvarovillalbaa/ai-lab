@@ -81,6 +81,6 @@ work is inferred from this checkout. No repositories were created or reorganized
 by this review.
 
 Sources: [current ownership](../../../references/component-ownership.md),
-[original design](../../../sources/pre-split/docs/specs/steps.md), especially
+[original design](../../../provenance/pre-split/docs/specs/steps.md), especially
 data/tokenizer phases 7/8, training phases 10–12, bounded self-improvement phase
 14, GPU allocation phase 15, and serving phase 17.

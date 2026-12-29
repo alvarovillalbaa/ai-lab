@@ -41,7 +41,7 @@ Stop rules:
 
 ## From-Scratch Model
 
-[Approved sizes and proposed designs](../research/program.md). The hard floor is
+[Approved sizes and proposed designs](../research/training-factory/program.md). The hard floor is
 300,000,000 unique trainable parameters per new base, including smoke runs.
 
 Name:
@@ -182,4 +182,3 @@ TODO refusal, harmfulness, PII leakage, prompt injection, hallucination checks
 - Eval report.
 - Serving benchmark.
 - Reproducibility script.
-
