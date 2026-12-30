@@ -1,0 +1,15 @@
+{
+  "study_id": "trainer-comparison",
+  "source_commit": "ecfd46f751729b53bcdff19cbdfd5e91e2526a2a",
+  "harbor_version": "0.24.0",
+  "effort": "max",
+  "trainers": {
+    "astra": "openai/gpt-6.3-astra",
+    "opus": "anthropic/claude-opus-5-6"
+  },
+  "control": "astra",
+  "seed": 20261230,
+  "hard_cap_usd": 0,
+  "trainer_reserve_usd_per_trial": null,
+  "infrastructure_reserve_usd": null
+}

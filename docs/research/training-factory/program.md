@@ -31,6 +31,11 @@ Both require uncertainty bounds, protected families, explicit comparisons with p
 
 **Separate causes first.** A changes the model with the established training recipe fixed. B changes the update with the same model, tokenizer and signals. Both can start with the 300M reference. Once independently confirmed, run a 2×2 comparison of baseline model / new model against baseline method / new method, using compatible targets. Estimate the interaction as `Q11 − Q10 − Q01 + Q00` for each common metric and remeasure deployment cost. If the tasks are incompatible, report that rather than pooling unlike outcomes.
 
+The [TinkerBench experiment](tinkerbench.md) informs track B by comparing
+trainer agents on a fixed public suite. Test promising recipes separately
+on permitted data with the architecture held constant. The [operator
+runbook](../../runbooks/tinkerbench.md) starts with a CPU rehearsal.
+
 ## Delivery sequence
 
 | Gate | Owner | Evidence needed |
