@@ -43,7 +43,7 @@ Implement the [family contract](https://github.com/alvarovillalbaa/model-archite
 
 Exercise suffix substitution, left padding with explicit positions, cache reset, empty inputs and mismatched vocabulary. In deterministic float32 mode compare full-sequence and cached logits with proposed absolute and relative tolerances of 1e−5. Test tied gradients and tensor shape, name and dtype rejection on import. Record the exact precision-specific bounds before any reduced-precision test. Use isolated operators or shape-only checks when memory is limited. Every new base, including a smoke run, must have at least 300,000,000 unique trainable parameters.
 
-### MR05 · April · Recovery and portable export
+### MR05 · April–May · Recovery and portable export
 
 After MR02–04 and a measured memory preflight, implement the [local pretrainer](https://github.com/alvarovillalbaa/model-pretraining/blob/2e9a8f538c35dec8ace74c86b9868066a99dad59/docs/specs/from-scratch.md). Bind an immutable packed sampler to AdamW, clipping, warmup and cosine decay. Write training state atomically with a completion marker. Export portable weights, config and tokenizer references separately. A base export must be loadable without optimizer or trainer dependencies.
 
@@ -51,9 +51,9 @@ Use the [smoke recipe](../../../configs/experiments/lab_300m_pretrain_smoke.json
 
 Pass only with finite metrics, mean loss over the final 16 updates below the first 16, successful independent reload and matched greedy outputs on fixed prompts. Save performance, peak memory, checkpoint duration, failures and measured cost coverage. A successful smoke establishes recoverability. Capability still needs MR06.
 
-### MR06 · May–June · Base selection and continuation
+### MR06 · June onward · Base selection and continuation
 
-Use the [pilot recipe](../../../configs/experiments/lab_300m_pretrain_pilot.json) after MR05. One complete pilot is 2,048 updates × 65,536 tokens at length 2,048, or 134,217,728 tokens. Evaluate every 128 and checkpoint every 256 updates. Screen the three MR02 mixtures at matched exposure. On the winning mixture compare cosine with a warmup-stable-decay schedule. Restrict changes to one factor per comparison. Use the same tokenizer and validation population. Count every branch separately in the resource plan.
+Prepare the mixtures and cost comparison in May. Use the [pilot recipe](../../../configs/experiments/lab_300m_pretrain_pilot.json) after MR05. One complete pilot is 2,048 updates × 65,536 tokens at length 2,048, or 134,217,728 tokens. Evaluate every 128 and checkpoint every 256 updates. Screen the three MR02 mixtures at matched exposure. On the winning mixture compare cosine with a warmup-stable-decay schedule. Restrict changes to one factor per comparison. Use the same tokenizer and validation population. Count every branch separately in the resource plan.
 
 Select on development NLL by domain, bits per byte, calibration, long-range evidence recall, safety checks and throughput. Reserve at least three paired seeds for finalists if authorized. Freeze an untouched base, data and model cards, cost ledger and reload report. Require finite decreasing held-out loss against initialization, usable performance above the prespecified trivial control on the tasks chosen for adaptation, no critical regression and a complete receipt before treating a base as qualified. If underpowered, retain the engineering result. For continued pretraining, fork that exact checkpoint with a new mixture, replay fraction and token cap. Compare retention and domain gains with an equal-token continuation on the original mix. Keep the parent available for rollback.
 

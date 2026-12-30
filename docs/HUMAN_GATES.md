@@ -35,7 +35,7 @@ Decide:
 Required artifact:
 
 - `docs/decisions/experiment-decisions.md` budget section filled.
-- [compute-planner cost ledger](https://github.com/alvarovillalbaa/compute-planner/blob/63a0c9794d0ed67fcdd8ff1a61b881f8ae1af142/templates/cost_ledger.csv) copied to a real run ledger.
+- [training cost ledger](https://github.com/alvarovillalbaa/compute-runners/blob/5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3/packages/compute-economics/examples/cost_ledger.csv) copied to a real run ledger.
 
 ## Gate 2: Data And Licensing
 

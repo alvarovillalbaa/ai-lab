@@ -12,7 +12,7 @@
     },
     "compute-economics": {
       "repository": "alvarovillalbaa/compute-runners",
-      "revision": "75949a64e9022977005e5c9e01612ad398e1cf61",
+      "revision": "5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3",
       "status": "implemented",
       "interface_version": "0.1.0",
       "pull_request": "https://github.com/alvarovillalbaa/compute-runners/pull/2",
@@ -20,7 +20,7 @@
     },
     "compute-planner": {
       "repository": "alvarovillalbaa/compute-runners",
-      "revision": "75949a64e9022977005e5c9e01612ad398e1cf61",
+      "revision": "5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3",
       "status": "implemented",
       "interface_version": "0.2.0",
       "pull_request": "https://github.com/alvarovillalbaa/compute-runners/pull/2",
@@ -28,7 +28,7 @@
     },
     "compute-runners": {
       "repository": "alvarovillalbaa/compute-runners",
-      "revision": "75949a64e9022977005e5c9e01612ad398e1cf61",
+      "revision": "5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3",
       "status": "planned",
       "interface_version": null,
       "pull_request": "https://github.com/alvarovillalbaa/compute-runners/pull/2"
@@ -71,14 +71,14 @@
     },
     "model-serving": {
       "repository": "alvarovillalbaa/model-serving",
-      "revision": "75ab568cc2830bd86abd7385e0f3b9c79b3d59f6",
+      "revision": "b9be72bc76aadef746ea9e924608353b3c5a4304",
       "status": "planned",
       "interface_version": null,
       "pull_request": "https://github.com/alvarovillalbaa/model-serving/pull/3"
     },
     "inference-benchmarks": {
       "repository": "alvarovillalbaa/model-serving",
-      "revision": "75ab568cc2830bd86abd7385e0f3b9c79b3d59f6",
+      "revision": "b9be72bc76aadef746ea9e924608353b3c5a4304",
       "status": "planned",
       "interface_version": null,
       "pull_request": "https://github.com/alvarovillalbaa/model-serving/pull/3",

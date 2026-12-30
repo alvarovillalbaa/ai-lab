@@ -1,6 +1,6 @@
 # Installed package acceptance
 
-Last updated: 2026-11-10
+Last updated: 2026-12-30
 
 This procedure checks the expanded package set independently of the historical
 [first-stage completion audit](../results/2026/11-10/completion-audit.md).
@@ -61,9 +61,9 @@ The checker is Lab's acceptance tooling. Components themselves do not need Lab
 installed. A checker syntax/help run or deliberate rejection of a non-isolated
 environment is not installed-package acceptance.
 
-Record expanded outcomes in
-[product-installed-package.json](../results/2026/11-10/product-installed-package.json)
-and [the readable result](../results/2026/11-10/product-installed-package.md).
+Write a new dated receipt and readable summary for this revision. Preserve
+[the historical JSON](../results/2026/11-10/product-installed-package.json)
+and [its summary](../results/2026/11-10/product-installed-package.md).
 The seven-wheel, six-standalone and nine-profile counts above are required
 coverage, not a claim that those checks have passed. Preserve the first-stage
 receipts unchanged.
@@ -71,3 +71,29 @@ receipts unchanged.
 Retain failed attempts as evidence. Remove only task-created virtual
 environments, build caches, wheels, and temporary clones after preserving the
 bounded result. Keep all canonical source checkouts and user work.
+
+## Migration acceptance
+
+Use the checker from the exact Lab checkout being reviewed. Repeat every Lab
+profile with its declared Git dependencies and add `--require-git-pins` to the
+checker invocation. For example, after installing the compute selector in a
+fresh environment, run the following outside the checkout.
+
+```sh
+python -I /path/to/ai-lab/scripts/check-installed.py --distribution clous-llm-lab --profile compute --require-git-pins
+```
+
+Record the exact Lab commit and wheel hash independently. Lab cannot include its
+own final Git commit in its packaged manifest. The checker compares the entire
+installed catalog to the checkout and checks each Git dependency's repository,
+resolved commit and package directory from direct_url.json. Economics and
+planning should share one compute-runners commit and have distinct subdirectories.
+Exercise the old repository, a different commit and a swapped package directory
+as negatives. No repository URLs supplied by the installer are printed.
+
+A local wheel generally lacks Git metadata. Standalone wheel checks can report
+`unverified_non_vcs` and still validate behavior. Preserve their build receipts.
+A pass without strict Git evidence does not establish that the dependency
+migration works. A transport that rewrites the recorded origin to a local path
+needs separate evidence and cannot pass this strict check as a canonical origin.
+Installer metadata alone does not establish that the installed bytes are trusted.

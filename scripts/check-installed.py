@@ -42,16 +42,47 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
-def check_install(name):
+def check_origin(name, direct, catalog, *, require_git=False):
+    """Compare installer metadata to the checkout, never to the installed copy."""
+    require(isinstance(direct, dict), f"{name} has invalid direct URL metadata")
+    directory = direct.get("dir_info", {})
+    require(isinstance(directory, dict), f"{name} has invalid directory metadata")
+    require(not directory.get("editable"), f"{name} is editable")
+    if name == "clous-llm-lab":
+        # The catalog describes dependencies. Record Lab's build separately.
+        return {"source": "check_lab_build_receipt"}
+    if "vcs_info" not in direct:
+        require(not require_git, f"{name} lacks Git installation evidence")
+        return {"source": "unverified_non_vcs"}
+    key = "open-evals" if name == "open-evals-sdk" else name
+    pin = catalog["components"][key]
+    info = direct["vcs_info"]
+    require(isinstance(info, dict) and info.get("vcs") == "git",
+            f"{name} is not a Git dependency")
+    repo = "https://github.com/" + pin["repository"]
+    require(direct.get("url") in (repo, repo + ".git"), f"{name} repository mismatch")
+    require(info.get("commit_id") == pin["revision"], f"{name} commit mismatch")
+    require(direct.get("subdirectory") == pin.get("subdirectory"),
+            f"{name} package directory mismatch")
+    return {"source": "git", "repository": pin["repository"],
+            "revision": pin["revision"], "subdirectory": pin.get("subdirectory")}
+
+
+def check_catalog(installed, expected):
+    require(installed == expected, "installed Lab composition differs from the checked revision")
+
+
+def check_install(name, catalog, *, require_git=False):
     distribution = metadata.distribution(name)
+    raw = distribution.read_text("direct_url.json")
+    origin = check_origin(name, json.loads(raw) if raw is not None else {}, catalog,
+                          require_git=require_git)
     module = importlib.import_module(MODULES[name])
     location = Path(module.__file__).resolve()
     prefix = Path(sys.prefix).resolve()
     require(location.is_relative_to(prefix), f"{name} imported outside the isolated environment")
-    direct = distribution.read_text("direct_url.json")
-    if direct:
-        require(not json.loads(direct).get("dir_info", {}).get("editable"), f"{name} is editable")
     return {
+        "origin": origin,
         "version": distribution.version,
         "module": "<environment>/" + str(location.relative_to(prefix)),
     }
@@ -98,6 +129,8 @@ def main(argv=None):
     parser.add_argument("--distribution", required=True, choices=MODULES)
     parser.add_argument("--profile", choices=PROFILES)
     parser.add_argument("--code-ref", help="Exact Lab source identity for the installed CPU fixture")
+    parser.add_argument("--require-git-pins", action="store_true",
+                        help="Require every component dependency to have matching Git metadata")
     args = parser.parse_args(argv)
     try:
         require(sys.flags.isolated, "invoke this checker with python -I")
@@ -113,7 +146,10 @@ def main(argv=None):
         present = {item.metadata["Name"] for item in metadata.distributions()}
         require(not ((set(MODULES) | {"open-evals-optimizers"}) - expected) & present,
                 "unexpected ecosystem packages would weaken independent-install proof")
-        checked = {name: check_install(name) for name in sorted(expected)}
+        reference = Path(__file__).resolve().parents[1] / "src/lab/composition.json"
+        catalog = json.loads(reference.read_text(encoding="utf-8"))
+        checked = {name: check_install(name, catalog, require_git=args.require_git_pins)
+                   for name in sorted(expected)}
         cli_checks = []
         with tempfile.TemporaryDirectory(prefix="lab-installed-cases-") as temporary:
             workdir = Path(temporary)
@@ -197,8 +233,7 @@ def main(argv=None):
                     cli_checks.append("missing optional verifier handled")
                 workflow = importlib.import_module("lab.workflow")
                 composition = workflow.declared_composition()
-                require(composition["schema_version"] == 1 and "components" in composition,
-                        "installed composition resource missing or invalid")
+                check_catalog(composition, catalog)
                 if "compute-planner" in expected:
                     check_cli("llm-lab", ["route", "pretrain_smoke"], workdir)
                     cli_checks.append("provider routing")
@@ -236,6 +271,7 @@ def main(argv=None):
                     check_sdk()
         print(json.dumps({"status": "passed", "distribution": args.distribution,
                           "profile": args.profile, "installed": checked, "cli_checks": cli_checks,
+                          "require_git_pins": args.require_git_pins,
                           "sdk_transport": "mocked" if "open-evals-sdk" in expected else "not used"}))
         return 0
     except (RuntimeError, ImportError, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as exc:
