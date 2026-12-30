@@ -27,7 +27,7 @@ dependency migration. This recommendation does not set a fixed repository quota.
 
 ## Evidence and ownership constraints
 
-- Original [verifiers](../../../sources/pre-split/docs/specs/steps.md) at lines
+- Original [verifiers](../../../provenance/pre-split/docs/specs/steps.md) at lines
   674–685 include code sandbox tests, math, schema, environment success and
   source-span checks. Lines 550–561 reuse objective verification for rewards.
   Current [verification code](https://github.com/alvarovillalbaa/model-distillation/blob/89ae0b3b642566e385be1a292843419bb9ffbdd3/src/model_distillation/distillation.py)
@@ -42,7 +42,7 @@ dependency migration. This recommendation does not set a fixed repository quota.
   the first model implementation. A model library can serve arbitrary trainers
   and inference consumers. Keep attention, normalization and model-family
   internals together; no repository per block or parameter count is proposed.
-- Original [canonical storage rule](../../../sources/pre-split/docs/ARCHITECTURE.md)
+- Original [canonical storage rule](../../../provenance/pre-split/docs/ARCHITECTURE.md)
   at lines 73–80 requires hashes across datasets, tokenizers, checkpoints and
   evaluations. Its provider interface also mixes artifact transfers with job
   operations. [experiment-kit](https://github.com/alvarovillalbaa/experiment-kit) explicitly

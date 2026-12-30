@@ -32,7 +32,7 @@ clean and their selected revisions reachable during the local audit.
 The [final local-state receipt](product-final-local.json) records those checks
 and confirms unchanged runtime inputs and completed temporary-resource cleanup.
 
-The [V3 recovery map](../../../sources/repository-split-v3-map.json) chains the
+The [V3 recovery map](../../../provenance/repository-split-v3-map.json) chains the
 unchanged V1/V2 maps. [Provenance checks](product-provenance.json) cover all 57
 original files, 55 earlier and 31 new intermediate files, 69 new destination
 checks, five new section routes and two original route refinements. The prior

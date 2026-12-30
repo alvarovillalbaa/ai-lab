@@ -92,7 +92,7 @@ Status: planned.
 
 ## Discovery
 
-[Research program](research/program.md) · [Codex objectives](https://github.com/alvarovillalbaa/research-controller/blob/main/docs/specs/discovery-goals.md)
+[Research program](research/training-factory/program.md) · [Codex objectives](https://github.com/alvarovillalbaa/research-controller/blob/main/docs/specs/discovery-goals.md)
 
 - [ ] A · freeze workload, reproduce baselines and compare learned selective refinement.
 - [ ] B · build controlled parent histories, compare update rules and estimate label efficiency.

@@ -4,8 +4,8 @@ This file records the provider and library choices from `docs/specs/` in one
 place. Live pricing, product access, and exact version compatibility must be
 verified before paid runs.
 
-The [original register](sources/pre-split/docs/LIBRARIES_AND_PROVIDERS.md)
-and [source inventory](sources/README.md) record the prior plan. Review the
+The [original register](provenance/pre-split/docs/LIBRARIES_AND_PROVIDERS.md)
+and [source inventory](../SOURCES.md) record the prior plan. Review the
 [human gates](HUMAN_GATES.md) before a provider run.
 
 ## Provider Strategy
