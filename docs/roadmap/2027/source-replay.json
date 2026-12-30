@@ -1,0 +1,74 @@
+{
+  "compute-runners": {
+    "commit": "2b59352579a906416f818234155f0542d4a435a7",
+    "roots": [
+      "packages/compute-economics/src",
+      "packages/compute-planner/src",
+      "src"
+    ]
+  },
+  "experiment-kit": {
+    "commit": "45dbd18039ded2b0c3b2489858218d70c00c9195",
+    "roots": [
+      "src",
+      "packages/research-artifacts/src"
+    ]
+  },
+  "ml-foundations": {
+    "commit": "2dee9889e036c58697e7947da64defbdb0f59a16",
+    "roots": [
+      "src"
+    ]
+  },
+  "model-data": {
+    "commit": "7bea491b3c633af7388913fb29f4bfa31640077d",
+    "roots": [
+      "src",
+      "packages/model-tokenizers/src"
+    ]
+  },
+  "model-distillation": {
+    "commit": "48d5181b28231cd69d6a9b928719b0e73fc84d65",
+    "roots": [
+      "src"
+    ]
+  },
+  "model-posttraining": {
+    "commit": "35969eb03a316d762fb030d1d892b0c6f2fc0ef3",
+    "roots": [
+      "src"
+    ]
+  },
+  "model-pretraining": {
+    "commit": "cf815920976dbafc5f169cda880cb984b58badc8",
+    "roots": [
+      "src",
+      "packages/model-architectures/src"
+    ]
+  },
+  "model-serving": {
+    "commit": "cd683119aa5a5bed200480ddd574dd7d0c11ba9f",
+    "roots": [
+      "src",
+      "packages/inference-benchmarks/src"
+    ]
+  },
+  "research-controller": {
+    "commit": "c9417bc5d993248b66c94f76e1618f5cbe27ddba",
+    "roots": [
+      "src"
+    ]
+  },
+  "rl-environments": {
+    "commit": "b080f97aaca21c2fbaabdd2e1bed6446bc9dacb3",
+    "roots": [
+      "src"
+    ]
+  },
+  "verification-runtime": {
+    "commit": "54a5f6eb3c1e16632b720a045c8b0df9396afe85",
+    "roots": [
+      "src"
+    ]
+  }
+}

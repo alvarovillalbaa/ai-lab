@@ -4,7 +4,7 @@
 
 [Baseline and repository decisions](architecture.md) · [Migration and rollback](migration.md) · [Model work packages MR01–14](model-research.md) · [Evidence and operations](operations.md) · [Current pins](../../../src/lab/composition.json)
 
-[Start here for the review queue, dependency order and evidence required for each release](delivery.md). The component plans sequence the work inside each repository. The table below describes the first integration attempt in each month. A target moves when one of its input contracts is late.
+[Start here for the verified CPU source replay, dependency order and open acceptance checks](delivery.md). The component plans sequence the work inside each repository. The table below describes the first integration attempt in each month. A target moves when one of its input contracts is late.
 
 ## Delivery strategy
 

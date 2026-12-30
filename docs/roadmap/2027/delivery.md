@@ -4,11 +4,19 @@
 
 **Minimum useful release.** One person selects a permitted local model and an authored task set. A second person repeats the run in a clean environment and recovers the same decision, including which examples failed, what was missing, and why the baseline was kept or replaced. Build this before committing to a training calendar. An installed SDK, a successful HTTP response, or a passing example alone cannot satisfy that outcome.
 
-## Review queue
+## CPU source replay
 
-1. **Verify the package moves.** Start with [compute](https://github.com/alvarovillalbaa/compute-runners/pull/2) and [serving](https://github.com/alvarovillalbaa/model-serving/pull/3). The package trees retain the original sources. Run the new root tests as well as native package checks. Then review [records](https://github.com/alvarovillalbaa/experiment-kit/pull/2), [data](https://github.com/alvarovillalbaa/model-data/pull/3) and [pretraining](https://github.com/alvarovillalbaa/model-pretraining/pull/4) in any order. Review each imported documentation delta independently. Restore source write access and port new changes if the proposed owner fails.
-2. **Verify the consumer.** Confirm which commits survived the merges. Re-pin the manifest, dependency declarations and review links together if necessary. Repeat the [installation matrix](../../runbooks/installed-package-acceptance.md) and negative tests in isolation. Keep historical recovery maps unchanged. When combining with [the provenance PR](https://github.com/alvarovillalbaa/ai-lab/pull/4), preserve both the new research-program location and the new package destinations.
-3. **Publish navigation last.** Keep [Lab #5](https://github.com/alvarovillalbaa/ai-lab/pull/5) ahead of the [profile directory](https://github.com/alvarovillalbaa/alvarovillalbaa/pull/2) and [portfolio directory](https://github.com/alvarovillalbaa/avillalba/pull/8). Follow every package link on the default branches. The six other [implementation plans](README.md#additional-component-plans) can be reviewed in parallel. None constitutes acceptance of a runtime.
+**30 December 2026.** The five [package moves](migration.md), [provenance update](https://github.com/alvarovillalbaa/ai-lab/pull/4) and [Lab integration](https://github.com/alvarovillalbaa/ai-lab/pull/5) have merged. The [baseline inventory](architecture.md) describes the earlier state. All 17 Python components have source in 11 repositories, including six under `packages/`. [Quantopsy](../../references/quantopsy.md), [Open Evals](../../references/open-evals-integration.md) and [Lab](../../../README.md) complete the 14 active repositories.
+
+The [source replay](../../../scripts/replay-cpu.py) uses Git and Python 3.11+ with only the standard library. In a trusted Lab checkout, supply a JSON object with every key from the [source manifest](source-replay.json) mapped to the path of a local repository containing the specified commit. The repositories can live anywhere. The script stages Python sources from those commits temporarily and uses this checkout's Lab code. It does not install dependencies or read uncommitted component code.
+
+```sh
+python3 -B -I -S scripts/replay-cpu.py "$OWNER_PATHS_JSON"
+```
+
+Python 3.12 passed 27 Lab tests and three decimal verification tests. The synthetic input schedule covered 128 batches, with all 64 remaining batches identical after restart. These checks cover selected handoffs. They do not execute every staged package, train weights, or establish model quality. [Adapter withdrawal and early stops](../../results/2026/12-30/adapters.md) have a separate fixture with explicit inputs.
+
+**Next acceptance.** Run the [isolated installation matrix](../../runbooks/installed-package-acceptance.md) against the declared profiles before changing installation pins. Then establish authorized data, memory fit, physical checkpoint recovery, export, independent reload and measured cost for the 300M control. Keep the externally supplied model path open for serving and evaluation while those gates remain unmet.
 
 ## First twelve weeks
 

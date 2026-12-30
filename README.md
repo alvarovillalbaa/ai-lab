@@ -48,30 +48,31 @@ repositories**, including Open Evals and Lab. The layout preserves
 **18 components in 12 component repositories**. The five package-owner
 PRs and [Lab integration](https://github.com/alvarovillalbaa/ai-lab/pull/5)
 have merged. The [installation checks](docs/runbooks/installed-package-acceptance.md)
-remain open. The table describes the [selected revisions](src/lab/composition.json).
-Twelve components were specifications at those revisions. Newer source
-implementations used in the rehearsal have separate verification requirements.
+remain open. The [30 December replay](docs/roadmap/2027/delivery.md#cpu-source-replay)
+stages 17 Python packages from 11 source repositories. Quantopsy is a
+separate CLI. Lab and Open Evals complete the 14-repository set.
+These source revisions go beyond the [installation pins](src/lab/composition.json).
 
-| Component | Responsibility | Scope at the selected revision |
+| Component | Responsibility | Available source |
 | --- | --- | --- |
 | [quantopsy](https://github.com/alvarovillalbaa/quantopsy) | GGUF diagnostics, targeted restoration and [frozen behavior comparison](docs/references/quantopsy.md) | Source CLI, pinned independently of the Python extras |
 | [experiment-kit](https://github.com/alvarovillalbaa/experiment-kit) | Common experiment records and a separate LLM validation profile | Implemented library and CLI |
-| [verification-runtime](https://github.com/alvarovillalbaa/verification-runtime) | Objective verification with candidate/reference identities | Implemented exact-match library and CLI; other adapters planned |
-| [research-artifacts](https://github.com/alvarovillalbaa/experiment-kit/tree/f76837dcff6d320520f5bb91b55a1cc1a8db3a5a/packages/research-artifacts) | Artifact resolution, transfer, cache and byte integrity using existing backends | Planned specification |
-| [compute-economics](https://github.com/alvarovillalbaa/compute-runners/tree/5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3/packages/compute-economics) | Caller-assumption compute/cost estimates and cost-ledger conventions | Implemented library and CLI |
-| [compute-planner](https://github.com/alvarovillalbaa/compute-runners/tree/5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3/packages/compute-planner) | Provider recommendations and job ordering from explicit values | Implemented library and CLI |
-| [compute-runners](https://github.com/alvarovillalbaa/compute-runners) | Explicit job execution, lifecycle, cancellation and receipts | Planned specification |
-| [model-data](https://github.com/alvarovillalbaa/model-data) | Dataset curation, splits, manifests, encoding and packing | Planned specification |
-| [model-tokenizers](https://github.com/alvarovillalbaa/model-data/tree/72d2a94223367156701cfce930c4e94c980938f6/packages/model-tokenizers) | Tokenizer training, inspection, comparisons and artifact policy | Planned specification |
-| [model-architectures](https://github.com/alvarovillalbaa/model-pretraining/tree/509f81aab5b99fca03b67abcbb81b1ca76e71962/packages/model-architectures) | Model definitions, forward/generation/cache and weight compatibility | Planned specification |
-| [model-pretraining](https://github.com/alvarovillalbaa/model-pretraining) | Base/continued pretraining, checkpoint resume and portable export | Planned specification |
-| [model-posttraining](https://github.com/alvarovillalbaa/model-posttraining) | SFT, preference and reward-based adaptation of an existing model | Planned specification |
+| [verification-runtime](https://github.com/alvarovillalbaa/verification-runtime) | Objective verification with candidate/reference identities | Exact match and decimal verification |
+| [research-artifacts](https://github.com/alvarovillalbaa/experiment-kit/tree/45dbd18039ded2b0c3b2489858218d70c00c9195/packages/research-artifacts) | Artifact resolution, transfer, cache and byte integrity using existing backends | Artifact resolution and verified bundles |
+| [compute-economics](https://github.com/alvarovillalbaa/compute-runners/tree/2b59352579a906416f818234155f0542d4a435a7/packages/compute-economics) | Caller-assumption compute/cost estimates and cost-ledger conventions | Implemented library and CLI |
+| [compute-planner](https://github.com/alvarovillalbaa/compute-runners/tree/2b59352579a906416f818234155f0542d4a435a7/packages/compute-planner) | Provider recommendations and job ordering from explicit values | Implemented library and CLI |
+| [compute-runners](https://github.com/alvarovillalbaa/compute-runners) | Explicit job execution, lifecycle, cancellation and receipts | Local jobs and attempt receipts |
+| [model-data](https://github.com/alvarovillalbaa/model-data) | Dataset curation, splits, manifests, encoding and packing | Group separation and catalog preparation |
+| [model-tokenizers](https://github.com/alvarovillalbaa/model-data/tree/7bea491b3c633af7388913fb29f4bfa31640077d/packages/model-tokenizers) | Tokenizer training, inspection, comparisons and artifact policy | UTF-16 reference and vocabulary checks |
+| [model-architectures](https://github.com/alvarovillalbaa/model-pretraining/tree/cf815920976dbafc5f169cda880cb984b58badc8/packages/model-architectures) | Model definitions, forward/generation/cache and weight compatibility | Reference model shapes and tiled weights |
+| [model-pretraining](https://github.com/alvarovillalbaa/model-pretraining) | Base/continued pretraining, checkpoint resume and portable export | Sampler restart and schedule validation |
+| [model-posttraining](https://github.com/alvarovillalbaa/model-posttraining) | SFT, preference and reward-based adaptation of an existing model | Supervised and preference fixtures |
 | [model-distillation](https://github.com/alvarovillalbaa/model-distillation) | Teacher eligibility, verification-result binding and preference-data construction | Implemented library and CLI |
-| [model-serving](https://github.com/alvarovillalbaa/model-serving) | Model loading and endpoint launch/status/request/stop | Planned specification |
-| [inference-benchmarks](https://github.com/alvarovillalbaa/model-serving/tree/b9be72bc76aadef746ea9e924608353b3c5a4304/packages/inference-benchmarks) | Endpoint-independent workloads and performance measurement | Planned specification |
-| [research-controller](https://github.com/alvarovillalbaa/research-controller) | Bounded model-research sequencing, candidate state and promotion policy | Planned specification |
-| [ml-foundations](https://github.com/alvarovillalbaa/ml-foundations) | ML implementations from scratch and reference comparisons | Planned specification |
-| [rl-environments](https://github.com/alvarovillalbaa/rl-environments) | Reusable dynamics, tasks, observations, actions and rewards | Planned specification |
+| [model-serving](https://github.com/alvarovillalbaa/model-serving) | Model loading and endpoint launch/status/request/stop | Local endpoint and decision controls |
+| [inference-benchmarks](https://github.com/alvarovillalbaa/model-serving/tree/cd683119aa5a5bed200480ddd574dd7d0c11ba9f/packages/inference-benchmarks) | Endpoint-independent workloads and performance measurement | Request accounting and timing checks |
+| [research-controller](https://github.com/alvarovillalbaa/research-controller) | Bounded model-research sequencing, candidate state and promotion policy | Journal recovery and adapter review |
+| [ml-foundations](https://github.com/alvarovillalbaa/ml-foundations) | ML implementations from scratch and reference comparisons | Gradient and regression controls |
+| [rl-environments](https://github.com/alvarovillalbaa/rl-environments) | Reusable dynamics, tasks, observations, actions and rewards | Seeded environments and replay checks |
 
 [open-evals](https://github.com/alvarovillalbaa/open-evals) remains the evaluation and system-prompt improvement
 platform. Its Python SDK supplies the optional application-evidence connection.
@@ -125,11 +126,10 @@ SDK evidence delivery uses the `evals` profile and the
 ## Versions, review and proof
 
 The [composition manifest](src/lab/composition.json) records exact source
-revisions, declared combinations and review state. Existing-repository changes
-remain in review PRs; newly established repositories use their own main branches.
-A repository rename preserves history but does not merge its scope changes.
-Use the manifest's selected revision rather than assuming the latest main
-contains an unmerged interface. No public package-registry release is implied.
+revisions, declared combinations and review state for installation.
+Use the [source manifest](docs/roadmap/2027/source-replay.json) for the
+offline CPU rehearsal. Successful source checks leave package installation
+and model acceptance open.
 
 Historical product-split verification is recorded in the
 [expanded installed-package result](docs/results/2026/11-10/product-installed-package.md)
