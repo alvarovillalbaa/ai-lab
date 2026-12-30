@@ -55,7 +55,7 @@ weight compatibility; trainers own optimization, data iteration and resume.
 Research-artifacts will materialize/cache/verify bytes through existing storage
 backends. Domain schemas, model compatibility and promotion keep their own owners.
 
-The [five-size program](research/program.md) starts with a 300M dense reference,
+The [five-size program](research/training-factory/program.md) starts with a 300M dense reference,
 short resumable smoke runs, unit and data tests, and local generation. A local
 vLLM benchmark follows when a compatible model exists.
 
@@ -104,9 +104,9 @@ caches or execution optimizations. Preserve exact source revisions, hashes,
 parent lineage, licenses and observed measurement coverage. Unknown cost/time/
 memory is not a measured zero.
 
-The [first inventory](sources/repository-split-map.json) freezes the original
-57-file migration. The [expansion aliases](sources/expanded-repository-aliases.json)
-and [current recovery map](sources/repository-split-v3-map.json) carry the next
+The [first inventory](provenance/repository-split-map.json) freezes the original
+57-file migration. The [expansion aliases](provenance/expanded-repository-aliases.json)
+and [current recovery map](provenance/repository-split-v3-map.json) carry the next
 routing step through pinned component relocation records. Do not rewrite
 first-stage source snapshots or receipts to make their old names look current.
 

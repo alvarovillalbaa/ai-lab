@@ -13,10 +13,10 @@ After matching the historical owner, follow the [2027 package map](../roadmap/20
    `36bb3839f1bc166fa54824fd8457b28ca5189dae` and the preserved documentation
    baseline `ba67e510bab2703b1042993744ce099490221c1f`; neither proves this Mac
    contained the newest laptop work.
-3. Use [the first migration inventory](../sources/repository-split-map.json) for
+3. Use [the first migration inventory](../provenance/repository-split-map.json) for
    original path/hash matching, then
-   [the expanded map](../sources/repository-split-v3-map.json),
-   [the expansion aliases](../sources/expanded-repository-aliases.json) and each
+   [the expanded map](../provenance/repository-split-v3-map.json),
+   [the expansion aliases](../provenance/expanded-repository-aliases.json) and each
    component's own relocation record for the current owner. The first inventory
    is historical evidence and must not be rewritten to hide later moves.
 
@@ -58,10 +58,10 @@ model-pretraining and model-inference to model-serving. Verify the repository ID
 and recorded commit; URL redirects alone are insufficient if a former name is
 ever reused.
 
-The model pair relocation records are `docs/sources/repository-expansion-map.json`
+The model pair relocation records are `docs/provenance/repository-expansion-map.json`
 at their selected revisions. Model-data's tokenizer split records
-`docs/sources/tokenizer-boundary-map.json`. Economics retains its extraction
-records under `docs/sources/`. Resolve all references at the manifest/alias
+`docs/provenance/tokenizer-boundary-map.json`. Economics retains its extraction
+records under `docs/provenance/`. Resolve all references at the manifest/alias
 registry's exact selected revisions, including unmerged review branches.
 
 ## Integrate and verify
@@ -83,3 +83,7 @@ registry's exact selected revisions, including unmerged review branches.
 
 Future reusable work starts in its canonical component home. Lab changes when
 integrated configurations, compatible combinations or shared study reports change.
+
+Historical maps use the original paths at their pinned commits. In current checkouts, find the records under docs/provenance/ and the registry in SOURCES.md. The checkers also accept components still at the original layout. Never edit a map to redirect a lookup.
+
+For the reorganized components, look for report templates directly in reports/. The cost ledger lives beside the compute examples and the run card beside the LLM examples. The [path resolver](../../scripts/provenance_paths.py) translates the archived destinations for working copies only.

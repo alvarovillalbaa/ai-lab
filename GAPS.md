@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-26
 
-- The [five sizes](docs/research/program.md) are selected. Counts and routed work
+- The [five sizes](docs/research/training-factory/program.md) are selected. Counts and routed work
   are design estimates. Training engines, discovery experiments, clean replication
   and independent novelty review are outstanding.
 - Twelve component homes are specifications, with no executable engine; see the root catalogue.

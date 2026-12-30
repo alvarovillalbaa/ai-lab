@@ -1,6 +1,6 @@
 # Full Step-by-Step LLM Lab Plan
 
-The [current program](research/program.md) supersedes the earlier sizes in
+The [current program](research/training-factory/program.md) supersedes the earlier sizes in
 `docs/specs/`. It is intentionally staged: the lab proves competence through
 reproducibility, controlled experiments, and public artifacts before spending
 money on larger training runs.
@@ -56,7 +56,7 @@ Deliverables:
 
 - `configs/experiments/*.json`.
 - `configs/providers/*.json`.
-- `reports/templates/*`.
+- [evaluation report template](../reports/eval_report.md).
 - `docs/SPEC_COVERAGE.md`.
 
 ## 3. Phase 1 · 300M from-scratch system
@@ -174,7 +174,7 @@ Baseline:
 7. Context length 2048 or 4096.
 8. Long-context extension as a separate stage.
 
-[Official sizes and discovery goals](research/program.md) supersede earlier model
+[Official sizes and discovery goals](research/training-factory/program.md) supersede earlier model
 sizes in the retained source notes. Validate 300,000,000 or more unique trainable
 parameters before every from-scratch start, including smoke training.
 
@@ -397,7 +397,7 @@ plans. No paid run, report or discovery is promised on a calendar deadline.
    and an independent testing boundary. Run the offline validation script.
 2. Build the 300M reference path including checkpoint and loader parity.
 3. Collect the first controlled data mix and runtime evidence, then a 1B reference.
-4. Run both [discovery tracks](research/program.md) independently as prerequisites
+4. Run both [discovery tracks](research/training-factory/program.md) independently as prerequisites
    become available. Keep a negative-result ledger across Codex sessions.
 5. Advance 3B, 7B and 32B through separate resource gates. Confirm discoveries on
    fresh families and require explicit review before any release.

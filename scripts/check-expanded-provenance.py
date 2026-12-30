@@ -15,6 +15,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from provenance_paths import current_file
+
 
 def digest(content):
     return hashlib.sha256(content).hexdigest()
@@ -41,9 +43,7 @@ def check(workspace, map_path):
 
     def local(repository, path):
         root = (workspace / canonical(repository)).resolve()
-        target = (root / path).resolve()
-        require(target.is_relative_to(root), f"Unsafe mapped path: {path}")
-        return target
+        return current_file(root, path)
 
     @lru_cache(maxsize=None)
     def blob(repository, revision, path):
@@ -80,7 +80,7 @@ def check(workspace, map_path):
 
     lab = workspace / "lab"
     previous = mapping["previous_manifest"]
-    previous_bytes = (lab / previous["path"]).read_bytes()
+    previous_bytes = current_file(lab, previous["path"]).read_bytes()
     same(previous_bytes, previous["sha256"], "unchanged V1 manifest")
     same(blob("lab", previous["lab_destination_snapshot_revision"], previous["path"]),
          previous["sha256"], "V1 manifest at its original migration commit")
@@ -106,7 +106,7 @@ def check(workspace, map_path):
         for target in expanded[path]["current_destinations"]:
             destination(target)
 
-    registry = json.loads((lab / mapping["alias_registry"]).read_bytes())
+    registry = json.loads(current_file(lab, mapping["alias_registry"]).read_bytes())
     for alias in mapping["aliases"]:
         matches = [a for a in registry["renames"]
                    if a["former_repository"] == alias["former_repository"]]
@@ -190,7 +190,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--map", type=Path, default=Path(__file__).resolve().parents[1]
-                        / "docs/sources/repository-split-v2-map.json")
+                        / "docs/provenance/repository-split-v2-map.json")
     args = parser.parse_args()
     try:
         print(json.dumps(check(args.workspace.resolve(), args.map.resolve()), indent=2))

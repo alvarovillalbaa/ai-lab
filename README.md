@@ -19,12 +19,12 @@ training factory:
 data -> tokenizer -> pretraining -> post-training -> distillation -> evals -> serving -> cost ledger -> public report
 ```
 
-The [source inventory](docs/sources/README.md) distinguishes the original plan
+The [source inventory](SOURCES.md) distinguishes the original plan
 from the [component revisions](src/lab/composition.json) in each profile.
 
 ## Active research program
 
-[Five from-scratch sizes and two discovery tracks](docs/research/program.md) · [Codex goal prompts](https://github.com/alvarovillalbaa/research-controller/blob/main/docs/specs/discovery-goals.md)
+[Five from-scratch sizes and two discovery tracks](docs/research/training-factory/program.md) · [Codex goal prompts](https://github.com/alvarovillalbaa/research-controller/blob/main/docs/specs/discovery-goals.md)
 
 The official sequence is **300M → 1B → 3B → 7B → 32B**. The first two
 are dense controls. The larger designs test depth routing, expert routing
@@ -138,9 +138,9 @@ historical evidence for the earlier packages and combinations.
 [Interfaces and handoffs](docs/references/interfaces.md) ·
 [Integration backlog](docs/IMPLEMENTATION_BACKLOG.md) ·
 [Recovery procedure](docs/runbooks/recovered-laptop.md) ·
-[Original inventory](docs/sources/repository-split-map.json) ·
-[Current recovery map](docs/sources/repository-split-v3-map.json) ·
-[Rename/expansion aliases](docs/sources/expanded-repository-aliases.json)
+[Original inventory](docs/provenance/repository-split-map.json) ·
+[Current recovery map](docs/provenance/repository-split-v3-map.json) ·
+[Rename/expansion aliases](docs/provenance/expanded-repository-aliases.json)
 
 Components declare their own dependencies and run without Lab or sibling-path
 imports. Lab connects pinned packages and explicit artifacts; it does not share

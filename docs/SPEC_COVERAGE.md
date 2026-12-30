@@ -8,7 +8,7 @@ Status values in this file describe whether the requirement is covered by the
 current planning/scaffold artifact. They do not claim that paid GPU training,
 provider deployment, or model release has already happened.
 
-The [active research program](research/program.md) supersedes model sizes and phase
+The [active research program](research/training-factory/program.md) supersedes model sizes and phase
 targets in the preserved original inputs below. Coverage records describe provenance.
 
 ## User Mission
@@ -16,7 +16,7 @@ targets in the preserved original inputs below. Coverage records describe proven
 | Requirement | Artifact | Status |
 | --- | --- | --- |
 | Learn how to train LLMs | `docs/STEP_BY_STEP.md`, 300M reference milestone | Documented |
-| Prove competence publicly | `reports/templates/*`, `docs/STEP_BY_STEP.md` public proof standard | Skeleton |
+| Prove competence publicly | [evaluation report template](../reports/eval_report.md), `docs/STEP_BY_STEP.md` public proof standard | Skeleton |
 | Discover and prove improvements | ablation plan in `docs/STEP_BY_STEP.md` | Documented |
 | Lowest practical cost, even if slower | cost CLI, routing policy, budget gates | Skeleton |
 | Pretraining, post-training, serving | experiment configs and architecture lanes | Skeleton |
@@ -53,7 +53,7 @@ This spec file is empty. Derived human gates live in
 | Define experiment | `docs/decisions/experiment-decisions.md`, `docs/STEP_BY_STEP.md` | Skeleton |
 | Core technical stack | `docs/ARCHITECTURE.md`, `pyproject.toml` | Skeleton |
 | Compute strategy | `src/lab/costing.py`, configs | Skeleton |
-| Public proof standard | `reports/templates/*` | Skeleton |
+| Public proof standard | [evaluation report template](../reports/eval_report.md) | Skeleton |
 | Repository layout | repo scaffold | Skeleton |
 | First trainer, superseded size | planned in `docs/STEP_BY_STEP.md` | Documented |
 | Infrastructure baseline | `infra/*`, docs | Skeleton |

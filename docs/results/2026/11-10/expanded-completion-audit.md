@@ -33,7 +33,7 @@ metadata remain identical to the checked source `d9044c9`; later changes are
 documentation, recovery tooling and evidence. The approved storage exception is
 closed, with all disposable verification resources removed.
 
-The [V2 map](../../../sources/repository-split-v2-map.json) and
+The [V2 map](../../../provenance/repository-split-v2-map.json) and
 [checker](../../../../scripts/check-expanded-provenance.py) account for 57
 original files, 55 intermediate files, four pinned component maps, 26 original
 section routes and 171 destination checks. Both historical repository aliases
