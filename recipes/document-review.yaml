@@ -1,0 +1,27 @@
+{
+  "schema": "research-controller.pt-recipe/v1",
+  "run_id": "run-001",
+  "baseline": "base-skills",
+  "tokenizer": "example-tok-v1",
+  "source": {
+    "id": "synthetic-v1",
+    "approved": true,
+    "train": [
+      "alpha",
+      "beta"
+    ],
+    "development": [
+      "gamma"
+    ],
+    "final": [
+      "delta"
+    ]
+  },
+  "backend": "fixture",
+  "method": "sft",
+  "adapter": "lora",
+  "samples": 250,
+  "seed": 42,
+  "max_usd": 0,
+  "assessment": "missing"
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "research-controller.peft-recipe/v1",
+  "method": "sft",
+  "rank": 8,
+  "target_modules": ["k_proj", "q_proj"],
+  "precision": "bf16",
+  "samples": 1,
+  "seed": 42,
+  "max_steps": 10,
+  "baseline_bp": 7500,
+  "max_usd": 0
+}

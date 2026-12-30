@@ -1,0 +1,10 @@
+{
+  "schema": "decimal-tolerance-input/v1",
+  "subject_id": "authored-decimal-boundary",
+  "candidate": "100.1",
+  "reference": "100",
+  "configuration": {
+    "absolute": "0.01",
+    "relative": "0.001"
+  }
+}

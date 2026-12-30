@@ -70,6 +70,61 @@ class IntegrationTests(unittest.TestCase):
         self.assertNotIn("api_key", json.dumps(payload))
         self.assertNotIn("expected_answer", payload["input"])
 
+    def test_sdk_evidence_uses_utc_and_preserves_precision(self):
+        client = Mock()
+        result = run_smoke(code_ref="fixture:timezones")
+        result["started_at"] = "2026-11-20T00:30:00.123456+05:30"
+        result["ended_at"] = "2026-11-19T19:00:01Z"
+        with patch.dict(sys.modules, {"open_evals_sdk": types.SimpleNamespace(OpenEvalsPythonClient=Mock(return_value=client))}):
+            submit_execution_evidence(result, endpoint="https://fixture.invalid", api_key="fixture-key")
+        payload = client.submit_trace.call_args.args[0]
+        self.assertEqual(payload["startedAt"], "2026-11-19T19:00:00.123456Z")
+        self.assertEqual(payload["endedAt"], "2026-11-19T19:00:01Z")
+        self.assertEqual(result["started_at"], "2026-11-20T00:30:00.123456+05:30")
+
+    def test_sdk_does_not_send_missing_offset_or_invalid_timestamp(self):
+        constructor = Mock()
+        result = run_smoke(code_ref="fixture:invalid-time")
+        for field, value in (("started_at", "2026-11-20T09:26:04"), ("ended_at", "not-a-time")):
+            with self.subTest(field=field), patch.dict(
+                sys.modules, {"open_evals_sdk": types.SimpleNamespace(OpenEvalsPythonClient=constructor)}
+            ):
+                with self.assertRaises(ValueError):
+                    submit_execution_evidence({**result, field: value}, endpoint="https://fixture.invalid", api_key="fixture-key")
+        constructor.assert_not_called()
+
+    def test_sdk_refuses_ambiguous_or_unbound_execution_metadata(self):
+        result = run_smoke(code_ref="fixture:identity")
+        constructor = Mock()
+        faults = (
+            ({"execution_id": "another-execution"}, "execution ID"),
+            ({"record": {**result["record"], "code_ref": " "}}, "code_ref"),
+            ({"schema_version": True}, "Lab CPU smoke result"),
+            ({"output": []}, "output"),
+            ({"declared_composition": None}, "declared_composition"),
+        )
+        with patch.dict(sys.modules, {"open_evals_sdk": types.SimpleNamespace(OpenEvalsPythonClient=constructor)}):
+            for edit, message in faults:
+                with self.subTest(field=next(iter(edit))), self.assertRaisesRegex(ValueError, message):
+                    submit_execution_evidence({**result, **edit}, endpoint="https://fixture.invalid", api_key="fixture-key")
+        constructor.assert_not_called()
+
+    def test_sdk_compares_instants_and_preserves_equal_start_and_end(self):
+        client = Mock()
+        result = run_smoke(code_ref="fixture:interval")
+        result["started_at"] = "2026-11-20T00:30:00.123456+05:30"
+        result["ended_at"] = "2026-11-19T19:00:00.123456Z"
+        constructor = Mock(return_value=client)
+        with patch.dict(sys.modules, {"open_evals_sdk": types.SimpleNamespace(OpenEvalsPythonClient=constructor)}):
+            submit_execution_evidence(result, endpoint="https://fixture.invalid", api_key="fixture-key")
+            trace = client.submit_trace.call_args.args[0]
+            self.assertEqual(trace["startedAt"], trace["endedAt"])
+            for end, message in (("2026-11-20T00:30:00.123455+05:30", "ends before"),
+                                 (None, "timestamp"), ("0001-01-01T00:00:00+01:00", "UTC")):
+                with self.subTest(end=end), self.assertRaisesRegex(ValueError, message):
+                    submit_execution_evidence({**result, "ended_at": end}, endpoint="https://fixture.invalid", api_key="fixture-key")
+        constructor.assert_called_once()
+
     def test_sdk_failure_propagates_without_retry(self):
         client = Mock()
         client.submit_trace.side_effect = OSError("fixture failure")

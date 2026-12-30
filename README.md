@@ -32,20 +32,27 @@ and their combination. All five start from random initialization. The first
 model has 300,459,008 trainable parameters. Architecture and post-training
 discovery are independent experiments with held-out replication requirements.
 
+The [source rehearsal](docs/references/program.md) covers the 300M input
+schedule, sampler restart and a synthetic post-training decision. The
+[adapter check](docs/results/2026/12-30/adapters.md) pairs six offline
+LoRA and QLoRA proposals with failure and withdrawal controls. Neither
+exercise trains a model or dispatches work.
+
 ## Ecosystem
 
 [2027 delivery plan](docs/roadmap/2027/README.md) · [Code inventory and repository decisions](docs/roadmap/2027/architecture.md) · [Migration and rollback](docs/roadmap/2027/migration.md)
 
 Six source repositories were archived on 30 December after both of their
 branches were preserved in the destination PRs. This leaves **14 active
-repositories**, including Open Evals and Lab. The proposed layout preserves
-**18 components in 12 component repositories**. The [review sequence](docs/roadmap/2027/delivery.md)
-distinguishes the archive from the remaining merges and installation checks. Five components provide installable libraries and
-Quantopsy provides a source CLI. Twelve components still have specifications
-only. A shared repository does not imply a shared runtime dependency.
-The links below point to the selected review commits for relocated components.
+repositories**, including Open Evals and Lab. The layout preserves
+**18 components in 12 component repositories**. The five package-owner
+PRs and [Lab integration](https://github.com/alvarovillalbaa/ai-lab/pull/5)
+have merged. The [installation checks](docs/runbooks/installed-package-acceptance.md)
+remain open. The table describes the [selected revisions](src/lab/composition.json).
+Twelve components were specifications at those revisions. Newer source
+implementations used in the rehearsal have separate verification requirements.
 
-| Component | Responsibility | Current scope |
+| Component | Responsibility | Scope at the selected revision |
 | --- | --- | --- |
 | [quantopsy](https://github.com/alvarovillalbaa/quantopsy) | GGUF diagnostics, targeted restoration and [frozen behavior comparison](docs/references/quantopsy.md) | Source CLI, pinned independently of the Python extras |
 | [experiment-kit](https://github.com/alvarovillalbaa/experiment-kit) | Common experiment records and a separate LLM validation profile | Implemented library and CLI |

@@ -1,0 +1,56 @@
+{
+  "candidates": {
+    "cpt": {
+      "admitted": 0,
+      "reason": "outside_training_views_v1",
+      "rows": 24
+    },
+    "pref": {
+      "admitted": 0,
+      "reason": "unapproved_source",
+      "rows": 288
+    },
+    "sft": {
+      "admitted": 0,
+      "reason": "unapproved_source",
+      "rows": 288
+    }
+  },
+  "proposals": {
+    "fireworks-lora": {
+      "pair": "c79b8c12f49bbd3bb35f5a1c5d1c34228134abe8062749a5d926e7118ac67242",
+      "plan": "513bafb0c39222cf88a3609b328258577a5f873b7fcb5661bd155e430cdc004c",
+      "readback": "3e965a17a9677e912ec32bbbc381121112c6471eea95a2ee6537453039b90403"
+    },
+    "fireworks-qlora": {
+      "pair": "c79b8c12f49bbd3bb35f5a1c5d1c34228134abe8062749a5d926e7118ac67242",
+      "plan": "531aa46e143f890435ab1746c060259c94aa30cb615f080c13354748f39a1546",
+      "readback": "55fb9cb2a601db62f867a75cf53105e500b31c568a62699c45b903f5858984c2"
+    },
+    "tinker-lora": {
+      "pair": "de17a4f85a4491d502a7d139e71c2b009af64d11ee5b8a45102551c89ed0a551",
+      "plan": "86bc4d5215d3196a9d2217745c23ca42763acf06c64d687758317bab2255da2a",
+      "readback": "9e66275747b79b60ba374d1873469c09252c556eda3765cfc84c16ba3971e3ea"
+    },
+    "tinker-qlora": {
+      "pair": "de17a4f85a4491d502a7d139e71c2b009af64d11ee5b8a45102551c89ed0a551",
+      "plan": "25fac2ffc2ab46847cac7802862c1ef63cb5a5097436b0086e4190f914f724e0",
+      "readback": "1354eb4c47414b09df1c035be4b94503d6e2616e9465d13c999e1bdc6f225ffe"
+    },
+    "trl-lora": {
+      "pair": "59786e5b2ddb6bb3349dea130e1e6dc177bd74581d89ae1d6185db31e11d2250",
+      "plan": "4fbe9051eae53f1e92157b9ea99f19d25f4d3a72cc8059f909afb1ff39c349e7",
+      "readback": "400612039a519b628bd042cda5ecaddd83a52804038a11bcfc348f07c7f169fb"
+    },
+    "trl-qlora": {
+      "pair": "59786e5b2ddb6bb3349dea130e1e6dc177bd74581d89ae1d6185db31e11d2250",
+      "plan": "da2a4adc565fb8cd599d44528688783fc6ba4e0432d1493b1f4ada3fc1cfadc5",
+      "readback": "57bae3e412d20c88f09e3059db7a63e14401e4622801ef3a120d43392414b98a"
+    }
+  },
+  "receipt": "1ead5d5befdd94291ae642a7a09b4ae6d688aee73421b1c205c6820172aa9c58",
+  "withdrawal": {
+    "preserve": "independent",
+    "retire": 7
+  }
+}
