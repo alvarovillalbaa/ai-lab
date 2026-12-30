@@ -2,6 +2,8 @@
 
 Last updated: 2026-11-10
 
+After matching the historical owner, follow the [2027 package map](../roadmap/2027/migration.md) to the current review directory. Keep archived origins available for the historical checks.
+
 ## Preserve before routing
 
 1. Preserve the intact recovered Git objects/refs, dirty files, untracked files

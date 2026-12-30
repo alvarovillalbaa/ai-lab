@@ -8,14 +8,14 @@ version = "0.4.0"
 description = "Composable AI research laboratory and integration examples."
 requires-python = ">=3.11"
 license = {text = "MIT"}
-dependencies = ["experiment-kit @ git+https://github.com/alvarovillalbaa/experiment-kit.git@fe96641e94a596551e24f26661cb7ca73f6d90d1"]
+dependencies = ["experiment-kit @ git+https://github.com/alvarovillalbaa/experiment-kit.git@f76837dcff6d320520f5bb91b55a1cc1a8db3a5a"]
 
 [project.optional-dependencies]
-economics = ["compute-economics @ git+https://github.com/alvarovillalbaa/compute-economics.git@c7ea3b8e4b7324270988a3eab1e26942d05188e5"]
-planning = ["compute-planner @ git+https://github.com/alvarovillalbaa/compute-planner.git@2ff06e9c649bc413fbe565fb25d0347970236036"]
+economics = ["compute-economics @ git+https://github.com/alvarovillalbaa/compute-runners.git@5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3#subdirectory=packages/compute-economics"]
+planning = ["compute-planner @ git+https://github.com/alvarovillalbaa/compute-runners.git@5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3#subdirectory=packages/compute-planner"]
 compute = [
-  "compute-economics @ git+https://github.com/alvarovillalbaa/compute-economics.git@c7ea3b8e4b7324270988a3eab1e26942d05188e5",
-  "compute-planner @ git+https://github.com/alvarovillalbaa/compute-planner.git@2ff06e9c649bc413fbe565fb25d0347970236036",
+  "compute-economics @ git+https://github.com/alvarovillalbaa/compute-runners.git@5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3#subdirectory=packages/compute-economics",
+  "compute-planner @ git+https://github.com/alvarovillalbaa/compute-runners.git@5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3#subdirectory=packages/compute-planner",
 ]
 verification = ["verification-runtime @ git+https://github.com/alvarovillalbaa/verification-runtime.git@0f293f9808598a38f58f85563e1ccafd815bbd36"]
 distillation = ["model-distillation @ git+https://github.com/alvarovillalbaa/model-distillation.git@77f73c8fff67d154f514a02dd9e0c3260273aa6d"]

@@ -1,10 +1,16 @@
 # Integration backlog
 
-Last updated: 2026-12-26
+Last updated: 2026-12-29
 
 Lab owns ecosystem integration, experiments and shared reports. Product engines
 and their bounded implementation backlogs belong to the
 [canonical component owners](references/component-ownership.md).
+
+## 2027 execution order
+
+Follow the [monthly plan](roadmap/2027/README.md), [engineering work packages](roadmap/2027/model-research.md)
+and [cutover checklist](roadmap/2027/migration.md). Complete the producer reviews
+and isolated consumer checks before treating any candidate as a release.
 
 ## Current boundary expansion
 

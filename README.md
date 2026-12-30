@@ -1,6 +1,6 @@
 # AI Lab
 
-Last updated: 2026-12-21
+Last updated: 2026-12-30
 
 An AI research laboratory that assembles independently usable tools into
 reproducible experiments. Lab owns integrated configurations, research questions,
@@ -34,29 +34,34 @@ discovery are independent experiments with held-out replication requirements.
 
 ## Ecosystem
 
-The expanded catalogue contains **18 component repositories**, plus the existing
-open-evals platform and umbrella Lab: **20 repositories**. Five installable component
-libraries and the standalone Quantopsy CLI are implemented. Twelve homes contain specifications. The
-Open Evals SDK is a separate client package inside the existing open-evals repo,
-a client distribution in that repository.
+[2027 delivery plan](docs/roadmap/2027/README.md) · [Code inventory and repository decisions](docs/roadmap/2027/architecture.md) · [Migration and rollback](docs/roadmap/2027/migration.md)
 
-| Component repository | Responsibility | Current scope |
+Six source repositories were archived on 30 December after both of their
+branches were preserved in the destination PRs. This leaves **14 active
+repositories**, including Open Evals and Lab. The proposed layout preserves
+**18 components in 12 component repositories**. The [review sequence](docs/roadmap/2027/delivery.md)
+distinguishes the archive from the remaining merges and installation checks. Five components provide installable libraries and
+Quantopsy provides a source CLI. Twelve components still have specifications
+only. A shared repository does not imply a shared runtime dependency.
+The links below point to the selected review commits for relocated components.
+
+| Component | Responsibility | Current scope |
 | --- | --- | --- |
 | [quantopsy](https://github.com/alvarovillalbaa/quantopsy) | GGUF diagnostics, targeted restoration and [frozen behavior comparison](docs/references/quantopsy.md) | Source CLI, pinned independently of the Python extras |
 | [experiment-kit](https://github.com/alvarovillalbaa/experiment-kit) | Common experiment records and a separate LLM validation profile | Implemented library and CLI |
 | [verification-runtime](https://github.com/alvarovillalbaa/verification-runtime) | Objective verification with candidate/reference identities | Implemented exact-match library and CLI; other adapters planned |
-| [research-artifacts](https://github.com/alvarovillalbaa/research-artifacts) | Artifact resolution, transfer, cache and byte integrity using existing backends | Planned specification |
-| [compute-economics](https://github.com/alvarovillalbaa/compute-economics) | Caller-assumption compute/cost estimates and cost-ledger conventions | Implemented library and CLI |
-| [compute-planner](https://github.com/alvarovillalbaa/compute-planner) | Provider recommendations and job ordering from explicit values | Implemented library and CLI |
+| [research-artifacts](https://github.com/alvarovillalbaa/experiment-kit/tree/f76837dcff6d320520f5bb91b55a1cc1a8db3a5a/packages/research-artifacts) | Artifact resolution, transfer, cache and byte integrity using existing backends | Planned specification |
+| [compute-economics](https://github.com/alvarovillalbaa/compute-runners/tree/5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3/packages/compute-economics) | Caller-assumption compute/cost estimates and cost-ledger conventions | Implemented library and CLI |
+| [compute-planner](https://github.com/alvarovillalbaa/compute-runners/tree/5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3/packages/compute-planner) | Provider recommendations and job ordering from explicit values | Implemented library and CLI |
 | [compute-runners](https://github.com/alvarovillalbaa/compute-runners) | Explicit job execution, lifecycle, cancellation and receipts | Planned specification |
 | [model-data](https://github.com/alvarovillalbaa/model-data) | Dataset curation, splits, manifests, encoding and packing | Planned specification |
-| [model-tokenizers](https://github.com/alvarovillalbaa/model-tokenizers) | Tokenizer training, inspection, comparisons and artifact policy | Planned specification |
-| [model-architectures](https://github.com/alvarovillalbaa/model-architectures) | Model definitions, forward/generation/cache and weight compatibility | Planned specification |
+| [model-tokenizers](https://github.com/alvarovillalbaa/model-data/tree/72d2a94223367156701cfce930c4e94c980938f6/packages/model-tokenizers) | Tokenizer training, inspection, comparisons and artifact policy | Planned specification |
+| [model-architectures](https://github.com/alvarovillalbaa/model-pretraining/tree/509f81aab5b99fca03b67abcbb81b1ca76e71962/packages/model-architectures) | Model definitions, forward/generation/cache and weight compatibility | Planned specification |
 | [model-pretraining](https://github.com/alvarovillalbaa/model-pretraining) | Base/continued pretraining, checkpoint resume and portable export | Planned specification |
 | [model-posttraining](https://github.com/alvarovillalbaa/model-posttraining) | SFT, preference and reward-based adaptation of an existing model | Planned specification |
 | [model-distillation](https://github.com/alvarovillalbaa/model-distillation) | Teacher eligibility, verification-result binding and preference-data construction | Implemented library and CLI |
 | [model-serving](https://github.com/alvarovillalbaa/model-serving) | Model loading and endpoint launch/status/request/stop | Planned specification |
-| [inference-benchmarks](https://github.com/alvarovillalbaa/inference-benchmarks) | Endpoint-independent workloads and performance measurement | Planned specification |
+| [inference-benchmarks](https://github.com/alvarovillalbaa/model-serving/tree/b9be72bc76aadef746ea9e924608353b3c5a4304/packages/inference-benchmarks) | Endpoint-independent workloads and performance measurement | Planned specification |
 | [research-controller](https://github.com/alvarovillalbaa/research-controller) | Bounded model-research sequencing, candidate state and promotion policy | Planned specification |
 | [ml-foundations](https://github.com/alvarovillalbaa/ml-foundations) | ML implementations from scratch and reference comparisons | Planned specification |
 | [rl-environments](https://github.com/alvarovillalbaa/rl-environments) | Reusable dynamics, tasks, observations, actions and rewards | Planned specification |
@@ -66,8 +71,8 @@ platform. Its Python SDK supplies the optional application-evidence connection.
 
 The former model-training repository is now model-pretraining, and the former
 model-inference repository is now model-serving. Their repository identities and
-Git histories are preserved. Post-training and inference measurement have their
-own product homes.
+Git histories are preserved. Post-training remains separate. Inference measurement shares the serving
+repository and retains its own client contract.
 
 ## Install a chosen combination
 
@@ -119,7 +124,7 @@ A repository rename preserves history but does not merge its scope changes.
 Use the manifest's selected revision rather than assuming the latest main
 contains an unmerged interface. No public package-registry release is implied.
 
-Current product-split verification belongs in the
+Historical product-split verification is recorded in the
 [expanded installed-package result](docs/results/2026/11-10/product-installed-package.md)
 and its [machine-readable receipt](docs/results/2026/11-10/product-installed-package.json).
 Read those outcomes and limits for the exact revisions checked. The

@@ -1,53 +1,60 @@
 {
   "schema_version": 1,
   "status": "candidate",
-  "reason": "Product extraction, expanded composition and SDK packaging await review; exact selected commits remain independently installable.",
+  "reason": "Consolidation candidate. Package directories and repository revisions point to review commits. Verify final landed revisions and isolated installs before promotion.",
   "components": {
     "experiment-kit": {
       "repository": "alvarovillalbaa/experiment-kit",
-      "revision": "fe96641e94a596551e24f26661cb7ca73f6d90d1",
+      "revision": "f76837dcff6d320520f5bb91b55a1cc1a8db3a5a",
       "status": "implemented",
-      "interface_version": "0.1.0"
+      "interface_version": "0.1.0",
+      "pull_request": "https://github.com/alvarovillalbaa/experiment-kit/pull/2"
     },
     "compute-economics": {
-      "repository": "alvarovillalbaa/compute-economics",
-      "revision": "c7ea3b8e4b7324270988a3eab1e26942d05188e5",
+      "repository": "alvarovillalbaa/compute-runners",
+      "revision": "5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3",
       "status": "implemented",
-      "interface_version": "0.1.0"
+      "interface_version": "0.1.0",
+      "pull_request": "https://github.com/alvarovillalbaa/compute-runners/pull/2",
+      "subdirectory": "packages/compute-economics"
     },
     "compute-planner": {
-      "repository": "alvarovillalbaa/compute-planner",
-      "revision": "2ff06e9c649bc413fbe565fb25d0347970236036",
+      "repository": "alvarovillalbaa/compute-runners",
+      "revision": "5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3",
       "status": "implemented",
       "interface_version": "0.2.0",
-      "pull_request": "https://github.com/alvarovillalbaa/compute-planner/pull/1"
+      "pull_request": "https://github.com/alvarovillalbaa/compute-runners/pull/2",
+      "subdirectory": "packages/compute-planner"
     },
     "compute-runners": {
       "repository": "alvarovillalbaa/compute-runners",
-      "revision": "47e530cf39428098caeab74361325907f6138d7a",
+      "revision": "5de0a4ae8c4e9f0fa652dcab14a692eaf5e10fc3",
       "status": "planned",
-      "interface_version": null
+      "interface_version": null,
+      "pull_request": "https://github.com/alvarovillalbaa/compute-runners/pull/2"
     },
     "model-data": {
       "repository": "alvarovillalbaa/model-data",
-      "revision": "236f87e9be53b5298bbf89a80ae3b949f841c47c",
+      "revision": "72d2a94223367156701cfce930c4e94c980938f6",
       "status": "planned",
       "interface_version": null,
-      "pull_request": "https://github.com/alvarovillalbaa/model-data/pull/1"
+      "pull_request": "https://github.com/alvarovillalbaa/model-data/pull/3"
     },
     "model-tokenizers": {
-      "repository": "alvarovillalbaa/model-tokenizers",
-      "revision": "4527dfba4c8706868f335018ebae3a068b05c146",
+      "repository": "alvarovillalbaa/model-data",
+      "revision": "72d2a94223367156701cfce930c4e94c980938f6",
       "status": "planned",
-      "interface_version": null
+      "interface_version": null,
+      "pull_request": "https://github.com/alvarovillalbaa/model-data/pull/3",
+      "subdirectory": "packages/model-tokenizers"
     },
     "model-pretraining": {
       "repository": "alvarovillalbaa/model-pretraining",
-      "revision": "9d111a3e75f8db8b9563904562483e66c79d7e27",
+      "revision": "509f81aab5b99fca03b67abcbb81b1ca76e71962",
       "status": "planned",
       "interface_version": null,
-      "pull_request": "https://github.com/alvarovillalbaa/model-pretraining/pull/2",
-      "stacked_on": "https://github.com/alvarovillalbaa/model-pretraining/pull/1"
+      "pull_request": "https://github.com/alvarovillalbaa/model-pretraining/pull/4",
+      "v3_revision": "9d111a3e75f8db8b9563904562483e66c79d7e27"
     },
     "model-posttraining": {
       "repository": "alvarovillalbaa/model-posttraining",
@@ -64,16 +71,18 @@
     },
     "model-serving": {
       "repository": "alvarovillalbaa/model-serving",
-      "revision": "282d7399e724ba1d7dc254a0b6f632f0350953a6",
+      "revision": "b9be72bc76aadef746ea9e924608353b3c5a4304",
       "status": "planned",
       "interface_version": null,
-      "pull_request": "https://github.com/alvarovillalbaa/model-serving/pull/1"
+      "pull_request": "https://github.com/alvarovillalbaa/model-serving/pull/3"
     },
     "inference-benchmarks": {
-      "repository": "alvarovillalbaa/inference-benchmarks",
-      "revision": "effcb270f54cd10d0d1b1f99d1873a2702221918",
+      "repository": "alvarovillalbaa/model-serving",
+      "revision": "b9be72bc76aadef746ea9e924608353b3c5a4304",
       "status": "planned",
-      "interface_version": null
+      "interface_version": null,
+      "pull_request": "https://github.com/alvarovillalbaa/model-serving/pull/3",
+      "subdirectory": "packages/inference-benchmarks"
     },
     "ml-foundations": {
       "repository": "alvarovillalbaa/ml-foundations",
@@ -108,16 +117,22 @@
       "interface_version": "0.1.0"
     },
     "model-architectures": {
-      "repository": "alvarovillalbaa/model-architectures",
-      "revision": "ef4c4ebf8870b83a454cd9b880e02bf30a9b7361",
+      "repository": "alvarovillalbaa/model-pretraining",
+      "revision": "509f81aab5b99fca03b67abcbb81b1ca76e71962",
       "status": "planned",
-      "interface_version": null
+      "interface_version": null,
+      "v3_revision": "ef4c4ebf8870b83a454cd9b880e02bf30a9b7361",
+      "pull_request": "https://github.com/alvarovillalbaa/model-pretraining/pull/4",
+      "subdirectory": "packages/model-architectures"
     },
     "research-artifacts": {
-      "repository": "alvarovillalbaa/research-artifacts",
-      "revision": "d383d12f735063b3bab2f1e2814beb3a2c8da2a8",
+      "repository": "alvarovillalbaa/experiment-kit",
+      "revision": "f76837dcff6d320520f5bb91b55a1cc1a8db3a5a",
       "status": "planned",
-      "interface_version": null
+      "interface_version": null,
+      "v3_revision": "d383d12f735063b3bab2f1e2814beb3a2c8da2a8",
+      "pull_request": "https://github.com/alvarovillalbaa/experiment-kit/pull/2",
+      "subdirectory": "packages/research-artifacts"
     },
     "quantopsy": {
       "repository": "alvarovillalbaa/quantopsy",
