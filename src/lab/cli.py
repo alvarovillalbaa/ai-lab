@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 from .program import add_commands, dispatch
-from . import batches, initial, weights
+from . import batches, initial, tinkerbench, weights
 
 
 def _unique_object(pairs):
@@ -42,6 +42,7 @@ def main(argv=None):
     initial.add_commands(sub)
     batches.add_commands(sub)
     weights.add_commands(sub)
+    tinkerbench.add_commands(sub)
     validate = sub.add_parser("validate")
     validate.add_argument("spec", type=Path)
     validate.add_argument("--profile", choices=("llm", "record"), default="llm")
@@ -53,7 +54,12 @@ def main(argv=None):
     sub.add_parser("smoke").add_argument("--code-ref", required=True)
     args = parser.parse_args(argv)
     try:
-        if args.command == "batches":
+        if args.command == "tinkerbench":
+            result = tinkerbench.run(args, _read_spec)
+            print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))
+            if args.action == "report" and not result["complete"]:
+                return 1
+        elif args.command == "batches":
             print(json.dumps(batches.run(args, _read_spec), sort_keys=True, indent=2, allow_nan=False))
         elif args.command in ("initial", "weights"):
             command = initial if args.command == "initial" else weights

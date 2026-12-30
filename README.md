@@ -38,6 +38,11 @@ schedule, sampler restart and a synthetic post-training decision. The
 LoRA and QLoRA proposals with failure and withdrawal controls. Neither
 exercise trains a model or dispatches work.
 
+The [TinkerBench study](docs/research/training-factory/tinkerbench.md) compares
+two trainer agents across ten public tasks. The [runbook](docs/runbooks/tinkerbench.md)
+covers the offline rehearsal, cost ceilings, Harbor handoff and paired reports.
+The example has a zero spend cap.
+
 ## Ecosystem
 
 [2027 delivery plan](docs/roadmap/2027/README.md) · [Code inventory and repository decisions](docs/roadmap/2027/architecture.md) · [Migration and rollback](docs/roadmap/2027/migration.md)
