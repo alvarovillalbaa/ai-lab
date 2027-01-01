@@ -11,6 +11,22 @@ lives in its component repository.
 > **Project family:** [AI Research Lab](https://github.com/alvarovillalbaa#ai-research-lab) · **Area:** Lab overview and integration
 <!-- project-family:end -->
 
+**How many tokens would you repeat if a worker stopped now?** Explore the 300M training schedule before you book compute.
+
+[![A checkpoint timeline compares completed updates, saved work and tokens to replay](docs/launch/preview.png)](docs/launch/index.html)
+
+**[Open the offline demo](docs/launch/index.html)** · [Watch the 30-second walkthrough](docs/launch/demo.mp4) · [Five use cases](docs/launch/use-cases.md) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+
+On GitHub, use **Download raw file** on the demo and open the saved HTML in a browser. No sign-in, API key or server required. Move the interruption point past a checkpoint or switch from smoke to pilot. The calculations use checked-in schedules and assume successful saves. The demo runs no training.
+
+**Install the integration candidate** from the checkout root in a fresh Python 3.11+ virtual environment with Git and network access. The pinned components have a separate installation acceptance process described below.
+
+```sh
+python3 -m pip install '.[compute,distillation]'
+```
+
+---
+
 This repo is a reproducible LLM training lab blueprint. The goal is not to claim
 frontier-scale training on day one. The goal is to build and publish a complete
 training factory:
