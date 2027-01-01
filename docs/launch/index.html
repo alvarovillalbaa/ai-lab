@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>AI Lab · Checkpoint rehearsal</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17263d;--blue:#234caf;--rule:#ced8e2;--muted:#4e6178;--orange:#984318;--mono:ui-monospace,Menlo,Consolas,monospace}
+body{max-width:1120px;width:91vw;margin:0 auto;background:#f4f6fb;color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+header,.brand,.split,nav,.legend,.control,.stats{display:flex;align-items:center}
+header,.split,.control{justify-content:space-between;gap:15px}
+header{height:65px;border-bottom:1px solid var(--rule)}
+.brand{font-size:21px;font-weight:bold;gap:10px;letter-spacing:-.7px}
+small,.mono{font:12px/1.5 var(--mono);letter-spacing:.06em;color:var(--muted)}
+main{margin:28px 0 0}
+h1{font-size:clamp(34px,3.8vw,52px);line-height:1.04;letter-spacing:-.05em;margin:0 0 12px}
+p{margin:0;color:var(--muted)}nav{background:#e5eaf4;padding:5px;border-radius:11px;gap:3px}
+button,input{cursor:pointer;font:inherit;color:inherit}button{padding:10px 18px;font-size:15px;font-weight:600;background:none;border:0;border-radius:7px;white-space:nowrap}
+button:focus-visible,input:focus-visible{outline:3px solid #d88036;outline-offset:3px}
+button[aria-pressed=true],#resume{background:var(--blue);color:white}
+button:hover{box-shadow:0 0 0 2px var(--blue)}button:disabled{opacity:.5;cursor:default;box-shadow:none}
+.surface{margin:27px 0 18px;padding:24px 28px;background:white;border:1px solid var(--rule);border-radius:16px}
+#progress{font-size:27px;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.control{margin-bottom:15px}.control label{font-size:17px;font-weight:600}
+#timeline{position:relative;display:flex;gap:4px;height:95px;margin:12px 0 0}
+#timeline>div{flex:1;background:#e6ebf4;position:relative;overflow:hidden;border-radius:6px;isolation:isolate}
+#timeline i{position:absolute;height:100%;left:0;top:0;background:#315ac6}
+#timeline i.repeat{background:repeating-linear-gradient(130deg,#fda36c,#fda36c 6px,#ffbc88 6px,#ffbc88 12px)}
+#timeline b{position:absolute;right:9px;bottom:7px;font:13px var(--mono);color:#44587a}
+#timeline b.white{color:#fff}
+input[type=range]{width:100%;accent-color:var(--blue);margin:7px 0 0;height:22px}
+.legend{gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:6px 0 22px}
+.legend i{display:inline-block;width:11px;height:11px;background:#315ac6;border-radius:3px;margin-right:6px}
+.stats{border-top:1px solid var(--rule);padding:19px 0 0}
+.stats div{flex:1;display:grid;gap:3px}
+.stats span{font-size:14px;color:var(--muted)}
+.stats b{font-size:clamp(21px,2.4vw,32px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#repeat{color:var(--orange)}#last{color:var(--blue)}
+.note{padding:20px 24px;border-radius:13px;background:#e3eaf9}
+.note strong{font-size:18px}.note p{font-size:15px;margin-top:3px;color:#40547a}
+footer{padding:18px 0;font-size:13px;color:var(--muted)}footer p{margin:10px 0;max-width:98ch}summary{cursor:pointer}
+#recipe{overflow-wrap:anywhere}
+@media(max-width:850px){.split{align-items:flex-start;flex-direction:column}.surface{padding:19px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note button{width:100%}}
+@media(max-width:580px){header small{font-size:10px}.brand{font-size:17px}.brand svg{width:24px}main{margin-top:20px}.surface{padding:15px;margin:18px 0}.control{align-items:flex-start;flex-direction:column;gap:2px}.legend{gap:10px}#timeline{height:70px}#timeline b{font-size:11px;right:4px}#timeline>div:nth-child(odd) b{display:none}.stats span{font-size:12px}.stats b{font-size:20px}nav{width:100%}nav button{flex:1;font-size:14px}.note{padding:16px}}
+</style></head>
+<body>
+<header><div class="brand"><svg width="30" height="32" viewBox="0 0 30 32" fill="#315ac6" aria-hidden="true"><rect y="16" width="8" height="16" rx="2"/><rect x="11" y="6" width="8" height="26" rx="2"/><rect x="22" width="8" height="32" rx="2"/></svg>AI Lab</div>
+<small>300M SERIES &nbsp; / &nbsp; OFFLINE REHEARSAL</small></header>
+<main><div class="split">
+<div><h1>What survives a restart?</h1>
+<p>Choose a training recipe. Drag the slider to simulate an interruption.</p></div>
+<nav aria-label="Recipe"><button id="smoke">Smoke test</button><button id="pilot">Pilot run</button></nav>
+</div>
+<div class="surface">
+<div class="control"><label for="update">Completed updates</label><span id="progress"></span></div>
+<div id="timeline" aria-hidden="true"></div>
+<input type="range" min="0" step="1" id="update">
+<div class="legend"><span><i></i>Saved</span><span><i style="background:#fda36c"></i>Repeat after restart</span><span><i style="background:#e6ebf4"></i>Remaining</span><span id="every"></span></div>
+<section class="stats" aria-live="polite">
+<div><span>Resume at update</span><b id="last"></b></div>
+<div><span>Updates to repeat</span><b id="repeat"></b></div>
+<div><span>Tokens to repeat</span><b id="tokens"></b></div>
+<div><span>Total target tokens</span><b id="target"></b></div>
+</section>
+</div>
+<div class="split note">
+<div><strong id="headline"></strong><p id="explain"></p></div><button id="resume">Return to last save</button>
+</div>
+<footer>
+<p id="recipe" class="mono"></p>
+<details><summary>Assumptions and source recipes</summary><p>Each block ends at a scheduled checkpoint. The display assumes every scheduled save succeeds and there are no other saves. Update zero represents the initial state. The saved update is the last fully completed one, so training would continue with the following update.</p>
+<p>The schedule uses non-padding tokens and a fixed global batch. A real restart must also restore the model, optimizer and sampler state. This arithmetic illustration never trains a model, writes a checkpoint or contacts a provider.</p>
+<p>Source snapshots in <code>configs/experiments/</code> use <code>lab_300m_pretrain_smoke.json</code> and <code>lab_300m_pretrain_pilot.json</code>. Both have a zero spending cap.</p></details>
+</footer></main>
+<script>
+const recipes={
+  "smoke": {
+    "id": "lab-300m-pretrain-smoke-v001",
+    "batch": 8192,
+    "length": 512,
+    "total": 1048576,
+    "interval": 64,
+    "params": 300459008
+  },
+  "pilot": {
+    "id": "lab-300m-pretrain-pilot-v001",
+    "batch": 65536,
+    "length": 2048,
+    "total": 134217728,
+    "interval": 256,
+    "params": 300459008
+  }
+};
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('en-US');
+let id='smoke', saved=0;
+function jump(value){
+ const r=recipes[id], total=r.total/r.batch;
+ $('update').value=value;
+ const count=Number($('update').value);
+ saved=Math.floor(count/r.interval)*r.interval;
+ const repeat=count-saved;
+ $('progress').textContent=fmt(count)+' / '+fmt(total);
+ $('update').setAttribute('aria-valuetext',fmt(count)+' of '+fmt(total)+' updates');
+ $('every').textContent='One save every '+fmt(r.interval)+' updates';
+ $('last').textContent=fmt(saved); $('repeat').textContent=fmt(repeat);
+ $('tokens').textContent=fmt(repeat*r.batch); $('target').textContent=fmt(r.total);
+ $('resume').disabled=repeat===0;
+ $('headline').textContent=repeat?'A restart repeats '+fmt(repeat)+' update'+(repeat===1?'':'s')+'.':count===total?'Schedule complete.':count?'Exactly at a checkpoint.':'At initialization.';
+ $('explain').textContent=repeat?fmt(repeat)+' × '+fmt(r.batch)+' tokens per batch = '+fmt(repeat*r.batch)+' tokens of repeated work.':
+ count===total?fmt(total)+' updates × '+fmt(r.batch)+' tokens = '+fmt(r.total)+' tokens.': 'The next update is '+fmt(saved+1)+'. No completed work needs to be repeated.';
+ $('recipe').textContent=fmt(r.params)+' parameters  ·  Context '+fmt(r.length)+'  ·  '+r.id;
+ $('timeline').replaceChildren();
+ for(let start=0;start<total;start+=r.interval){
+   const el=document.createElement('div'),fill=document.createElement('i'),label=document.createElement('b');
+   const end=start+r.interval;
+   fill.style.width=Math.max(0,Math.min(1,(count-start)/r.interval))*100+'%';
+   if(end>saved)fill.className='repeat';
+   label.textContent=fmt(end);if(end<=saved)label.className='white';
+   el.append(fill,label);$('timeline').append(el);
+ }
+}
+function choose(next){
+ id=next;const r=recipes[id];
+ for(const k of Object.keys(recipes))$(k).setAttribute('aria-pressed',String(k===id));
+ $('update').max=r.total/r.batch;jump(id==='smoke'?95:980);
+}
+$('smoke').onclick=()=>choose('smoke');$('pilot').onclick=()=>choose('pilot');
+$('update').oninput=e=>jump(e.target.value);$('resume').onclick=()=>jump(saved);
+choose('smoke');
+</script>
+</body></html>
